@@ -1,0 +1,1006 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auto Organizer — Intelligence Dashboard</title>
+<style>
+:root{
+  --bg:#07111d;
+  --bg-soft:#0b1627;
+  --panel:#0f1b2d;
+  --panel-2:#132238;
+  --border:#1f3250;
+  --text:#e6eefc;
+  --muted:#8ea4c4;
+  --muted-2:#6280a9;
+  --accent:#3b82f6;
+  --accent-2:#22c55e;
+  --accent-3:#f59e0b;
+  --accent-4:#ef4444;
+  --accent-5:#a855f7;
+  --ok-bg:rgba(34,197,94,.12);
+  --warn-bg:rgba(245,158,11,.12);
+  --err-bg:rgba(239,68,68,.12);
+  --info-bg:rgba(59,130,246,.12);
+  --violet-bg:rgba(168,85,247,.12);
+  --shadow:0 10px 28px rgba(1,8,18,.32);
+  --radius:18px;
+  --radius-sm:12px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:'Segoe UI',Inter,system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  background:
+    radial-gradient(circle at top right, rgba(59,130,246,.12), transparent 26%),
+    radial-gradient(circle at left center, rgba(34,197,94,.08), transparent 22%),
+    var(--bg);
+  color:var(--text);
+  overflow:hidden;
+}
+button,input{font:inherit}
+#app{height:100%;display:flex;flex-direction:column}
+#topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:18px 22px;
+  border-bottom:1px solid var(--border);
+  background:rgba(7,17,29,.88);
+  backdrop-filter:blur(12px);
+}
+.brand{display:flex;align-items:center;gap:14px;min-width:0}
+.brand-mark{
+  width:42px;height:42px;border-radius:14px;
+  background:linear-gradient(135deg, rgba(59,130,246,.25), rgba(34,197,94,.18));
+  border:1px solid rgba(146,176,224,.18);
+  display:grid;place-items:center;
+  box-shadow:var(--shadow);
+  font-size:18px;
+}
+.brand-copy{min-width:0}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:var(--muted)}
+.brand-copy h1{margin:4px 0 0;font-size:20px;line-height:1.1;font-weight:700}
+.brand-copy p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.top-meta{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.meta-pill{
+  display:flex;align-items:center;gap:8px;
+  padding:9px 12px;border:1px solid var(--border);border-radius:999px;
+  background:rgba(15,27,45,.72);font-size:12px;color:var(--muted)
+}
+.meta-pill b{color:var(--text);font-weight:700}
+#layout{flex:1;display:flex;min-height:0}
+#sidebar{
+  width:320px;flex:0 0 320px;min-width:320px;
+  border-right:1px solid var(--border);
+  background:linear-gradient(180deg, rgba(11,22,39,.94), rgba(8,15,27,.96));
+  display:flex;flex-direction:column;min-height:0
+}
+.side-head{padding:18px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:14px}
+.side-head-title{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.side-head-title h2{margin:0;font-size:15px}
+.side-counter{padding:6px 10px;border-radius:999px;background:var(--info-bg);color:#93c5fd;font-size:12px;font-weight:700}
+.input-shell{position:relative}
+.input-shell input{
+  width:100%;background:rgba(8,15,27,.78);color:var(--text);
+  border:1px solid var(--border);border-radius:12px;padding:11px 14px;
+  outline:none;transition:border-color .18s ease, box-shadow .18s ease
+}
+.input-shell input:focus{border-color:rgba(59,130,246,.7);box-shadow:0 0 0 3px rgba(59,130,246,.12)}
+.mode-pills{display:flex;flex-wrap:wrap;gap:8px}
+.mode-pill{
+  border:1px solid var(--border);background:transparent;color:var(--muted);
+  border-radius:999px;padding:7px 12px;cursor:pointer;font-size:12px;font-weight:600
+}
+.mode-pill.active{background:var(--info-bg);border-color:rgba(59,130,246,.45);color:#bfdbfe}
+#run-list{flex:1;overflow:auto;padding:14px}
+.run-card{
+  padding:14px;border:1px solid rgba(31,50,80,.7);background:rgba(12,24,41,.82);
+  border-radius:16px;margin-bottom:12px;cursor:pointer;transition:transform .14s ease,border-color .14s ease,background .14s ease;
+  box-shadow:0 8px 22px rgba(1,8,18,.18)
+}
+.run-card:hover{transform:translateY(-1px);border-color:rgba(96,165,250,.48);background:rgba(15,29,49,.96)}
+.run-card.active{border-color:rgba(96,165,250,.62);background:linear-gradient(180deg, rgba(18,38,66,.92), rgba(12,24,41,.96));box-shadow:0 14px 36px rgba(1,8,18,.28)}
+.run-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.run-main{min-width:0}
+.run-id{font-family:'Cascadia Code','Consolas','Courier New',monospace;font-size:11px;color:var(--muted-2);margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.run-target{font-size:12px;color:var(--muted);margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.run-date{font-size:12px;color:var(--muted);margin-top:4px}
+.run-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.run-mini{padding:9px 10px;border-radius:12px;background:rgba(7,17,29,.5);border:1px solid rgba(31,50,80,.52)}
+.run-mini .v{font-weight:800;font-size:15px;line-height:1}
+.run-mini .l{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-top:4px}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;
+  font-size:11px;font-weight:700;letter-spacing:.04em;border:1px solid transparent
+}
+.badge.Execute{background:var(--ok-bg);border-color:rgba(34,197,94,.22);color:#86efac}
+.badge.Preview{background:var(--info-bg);border-color:rgba(59,130,246,.22);color:#93c5fd}
+.badge.RollbackPlan{background:var(--warn-bg);border-color:rgba(245,158,11,.22);color:#fcd34d}
+.badge.RollbackExecute{background:var(--violet-bg);border-color:rgba(168,85,247,.24);color:#d8b4fe}
+.sev{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:999px;font-size:11px;font-weight:700
+}
+.sev.ok{background:var(--ok-bg);color:#86efac}
+.sev.warn{background:var(--warn-bg);color:#fcd34d}
+.sev.err{background:var(--err-bg);color:#fda4af}
+#main{flex:1;min-width:0;overflow:auto;padding:20px 22px 28px}
+#empty{
+  min-height:100%;display:grid;place-items:center;color:var(--muted)
+}
+.empty-card{
+  max-width:460px;padding:30px;border:1px dashed rgba(98,128,169,.35);
+  border-radius:24px;background:rgba(11,22,39,.72);text-align:center
+}
+.empty-card h2{margin:12px 0 8px;font-size:22px;color:var(--text)}
+.empty-card p{margin:0;line-height:1.65}
+#content{display:none;gap:18px;flex-direction:column}
+.hero{
+  display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:18px;
+}
+.hero-card,.panel,.table-panel,.kpi-card{
+  background:linear-gradient(180deg, rgba(15,27,45,.96), rgba(11,22,39,.94));
+  border:1px solid rgba(31,50,80,.78);border-radius:var(--radius);box-shadow:var(--shadow)
+}
+.hero-card{padding:22px}
+.hero-main-title{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+.hero-main-title h2{margin:0;font-size:28px;line-height:1.1}
+.hero-sub{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;color:var(--muted);font-size:13px}
+.meta-chip{padding:8px 11px;border-radius:999px;background:rgba(7,17,29,.5);border:1px solid rgba(31,50,80,.62);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hero-support{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+.hero-note{padding:12px 14px;border-radius:14px;background:rgba(7,17,29,.45);border:1px solid rgba(31,50,80,.52);min-width:150px}
+.hero-note .label{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.hero-note .value{font-size:18px;font-weight:800;margin-top:8px}
+.health-card{padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.health-top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.health-score{font-size:56px;font-weight:800;line-height:.9}
+.health-label{font-size:15px;font-weight:700}
+.health-sub{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.5}
+.ring{
+  width:64px;height:64px;border-radius:50%;display:grid;place-items:center;
+  background:conic-gradient(var(--accent) 0deg, rgba(59,130,246,.18) 0deg);
+  position:relative;flex:0 0 64px
+}
+.ring::after{content:'';position:absolute;inset:6px;border-radius:50%;background:var(--panel)}
+.ring span{position:relative;z-index:1;font-size:13px;font-weight:700}
+.progress-line{height:10px;border-radius:999px;background:rgba(98,128,169,.15);overflow:hidden;border:1px solid rgba(31,50,80,.4)}
+.progress-line i{display:block;height:100%;width:0;background:linear-gradient(90deg, var(--accent), #60a5fa)}
+.banner{
+  display:none;padding:14px 16px;border-radius:16px;border:1px solid rgba(239,68,68,.26);background:rgba(239,68,68,.08);color:#fecaca
+}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.kpi-card{padding:16px 16px 18px}
+.kpi-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.kpi-label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+.kpi-value{margin-top:12px;font-size:28px;font-weight:800;line-height:1.05}
+.kpi-sub{margin-top:8px;color:var(--muted);font-size:12px;line-height:1.45}
+.kpi-delta{padding:7px 9px;border-radius:999px;font-size:11px;font-weight:700}
+.kpi-delta.good{background:var(--ok-bg);color:#86efac}
+.kpi-delta.warn{background:var(--warn-bg);color:#fcd34d}
+.kpi-delta.bad{background:var(--err-bg);color:#fda4af}
+.kpi-delta.info{background:var(--info-bg);color:#93c5fd}
+.analytics{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+.analytics.two-up{grid-template-columns:1fr 1fr}
+.panel{padding:18px}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.panel-head h3{margin:0;font-size:16px}
+.panel-head p{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
+.panel-tag{padding:7px 10px;border-radius:999px;background:rgba(7,17,29,.45);border:1px solid rgba(31,50,80,.52);font-size:11px;color:var(--muted)}
+.metric-list{display:grid;gap:12px}
+.metric-row{display:grid;grid-template-columns:180px 1fr auto;gap:12px;align-items:center}
+.metric-row .name{font-size:13px;color:var(--text)}
+.metric-row .pct{font-size:12px;color:var(--muted);font-weight:700}
+.metric-bar{height:14px;border-radius:999px;background:rgba(98,128,169,.14);border:1px solid rgba(31,50,80,.42);overflow:hidden}
+.metric-bar span{display:block;height:100%;width:0;border-radius:999px}
+.metric-bar .ok{background:linear-gradient(90deg,#16a34a,#4ade80)}
+.metric-bar .info{background:linear-gradient(90deg,#2563eb,#60a5fa)}
+.metric-bar .warn{background:linear-gradient(90deg,#d97706,#fbbf24)}
+.metric-bar .err{background:linear-gradient(90deg,#dc2626,#fb7185)}
+.metric-bar .violet{background:linear-gradient(90deg,#7c3aed,#c084fc)}
+.status-list{display:grid;gap:10px}
+.status-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:12px 14px;border-radius:14px;background:rgba(7,17,29,.44);border:1px solid rgba(31,50,80,.48)}
+.status-main{min-width:0}
+.status-title{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700}
+.dot{width:10px;height:10px;border-radius:50%}
+.dot.ok{background:#4ade80}.dot.info{background:#60a5fa}.dot.warn{background:#fbbf24}.dot.err{background:#fb7185}.dot.violet{background:#c084fc}.dot.muted{background:#64748b}
+.status-sub{margin-top:7px;color:var(--muted);font-size:12px}
+.status-value{text-align:right}
+.status-value .v{font-size:22px;font-weight:800;line-height:1}
+.status-value .l{margin-top:5px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+.insights{display:grid;gap:12px}
+.insight{padding:14px 16px;border-radius:16px;border:1px solid rgba(31,50,80,.58);background:rgba(7,17,29,.46)}
+.insight .t{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+.insight .v{margin-top:10px;font-size:14px;line-height:1.55}
+.summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.summary-item{padding:14px;border-radius:14px;background:rgba(7,17,29,.45);border:1px solid rgba(31,50,80,.5)}
+.summary-item .k{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.summary-item .v{font-size:15px;font-weight:700;margin-top:8px;line-height:1.45;word-break:break-word}
+.table-panel{overflow:hidden}
+.table-toolbar{padding:18px;border-bottom:1px solid rgba(31,50,80,.7);display:flex;flex-direction:column;gap:12px}
+.toolbar-top,.toolbar-bottom{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.toolbar-top .input-shell{flex:1;min-width:260px}
+.filter-group{display:flex;flex-wrap:wrap;gap:8px}
+.filter-pill{
+  border:1px solid rgba(31,50,80,.7);background:rgba(7,17,29,.5);color:var(--muted);
+  border-radius:999px;padding:8px 12px;cursor:pointer;font-size:12px;font-weight:700
+}
+.filter-pill.active{background:var(--info-bg);border-color:rgba(59,130,246,.45);color:#bfdbfe}
+.muted-text{font-size:12px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:8px}
+.legend span{padding:6px 9px;border-radius:999px;font-size:11px;color:var(--muted);background:rgba(7,17,29,.45);border:1px solid rgba(31,50,80,.48)}
+.table-wrap{max-height:580px;overflow:auto}
+table{width:100%;border-collapse:separate;border-spacing:0}
+thead th{
+  position:sticky;top:0;z-index:2;background:rgba(11,22,39,.98);
+  text-align:left;padding:14px 16px;border-bottom:1px solid rgba(31,50,80,.85);
+  color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.14em;cursor:pointer;user-select:none
+}
+thead th.sortable:hover{color:#bfdbfe}
+thead th.sorted{color:#93c5fd}
+tbody td{padding:15px 16px;border-bottom:1px solid rgba(31,50,80,.42);vertical-align:top}
+tbody tr:nth-child(even) td{background:rgba(7,17,29,.22)}
+tbody tr:hover td{background:rgba(19,34,56,.58)}
+.path-stack{display:grid;gap:8px;min-width:280px}
+.path-line{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--muted)}
+.path-label{padding:4px 7px;border-radius:999px;background:rgba(7,17,29,.55);border:1px solid rgba(31,50,80,.5);font-size:10px;text-transform:uppercase;letter-spacing:.12em;flex:0 0 auto}
+.path-text{font-family:'Cascadia Code','Consolas','Courier New',monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file-main{display:grid;gap:6px}
+.file-name{font-weight:700;font-size:13px;word-break:break-word}
+.file-ext{color:var(--muted);font-size:12px}
+.rule-cell{display:grid;gap:6px}
+.note{font-size:12px;color:var(--muted);line-height:1.5;max-width:340px}
+.status-chip{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.04em;border:1px solid transparent}
+.status-chip.ok{background:var(--ok-bg);border-color:rgba(34,197,94,.22);color:#86efac}
+.status-chip.info{background:var(--info-bg);border-color:rgba(59,130,246,.22);color:#93c5fd}
+.status-chip.warn{background:var(--warn-bg);border-color:rgba(245,158,11,.22);color:#fcd34d}
+.status-chip.err{background:var(--err-bg);border-color:rgba(239,68,68,.22);color:#fda4af}
+.status-chip.violet{background:var(--violet-bg);border-color:rgba(168,85,247,.24);color:#d8b4fe}
+.status-chip.muted{background:rgba(100,116,139,.15);border-color:rgba(100,116,139,.2);color:#cbd5e1}
+.type-pill{display:inline-flex;padding:7px 10px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.08em}
+.type-pill.file{background:rgba(59,130,246,.13);color:#93c5fd}
+.type-pill.folder{background:rgba(168,85,247,.13);color:#d8b4fe}
+.table-empty{padding:44px 16px;text-align:center;color:var(--muted)}
+.small-code{font-family:'Cascadia Code','Consolas','Courier New',monospace}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:rgba(98,128,169,.34);border-radius:999px;border:2px solid rgba(0,0,0,0)}
+::-webkit-scrollbar-track{background:rgba(7,17,29,.18)}
+@media (max-width: 1560px){
+  .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width: 1280px){
+  #sidebar{width:290px;min-width:290px;flex-basis:290px}
+  .hero{grid-template-columns:1fr}
+  .analytics,.analytics.two-up{grid-template-columns:1fr}
+}
+@media (max-width: 980px){
+  body{overflow:auto}
+  #layout{flex-direction:column}
+  #sidebar{width:auto;min-width:0;flex:0 0 auto;border-right:none;border-bottom:1px solid var(--border)}
+  #main{padding:16px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .summary-grid{grid-template-columns:1fr}
+}
+@media (max-width: 640px){
+  #topbar{padding:16px}
+  .brand-copy h1{font-size:18px}
+  .kpis{grid-template-columns:1fr}
+  .metric-row{grid-template-columns:1fr;gap:8px}
+  .status-item{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark">📊</div>
+      <div class="brand-copy">
+        <div class="eyebrow">Business Intelligence</div>
+        <h1>Auto Organizer — Intelligence Dashboard</h1>
+        <p>Leitura executiva + diagnóstico operacional em uma única visão.</p>
+      </div>
+    </div>
+    <div class="top-meta">
+      <div class="meta-pill">Atualizado em <b id="meta-generated">2026-03-28 03:17:21</b></div>
+      <div class="meta-pill">Runs <b id="meta-runs">0</b></div>
+      <div class="meta-pill">Root <b id="meta-root" class="small-code">C:\dev\auto-organizer-windows\mnt\data\auto-organizer-windows\_shared\runs</b></div>
+    </div>
+  </header>
+
+  <div id="layout">
+    <aside id="sidebar">
+      <div class="side-head">
+        <div class="side-head-title">
+          <h2>Execuções disponíveis</h2>
+          <span class="side-counter" id="run-counter">0</span>
+        </div>
+        <div class="input-shell">
+          <input id="run-search" placeholder="Buscar por run, modo ou pasta..." oninput="renderSidebar()">
+        </div>
+        <div class="mode-pills">
+          <button class="mode-pill active" data-mode="all" onclick="setRunMode('all')">Todos</button>
+          <button class="mode-pill" data-mode="Execute" onclick="setRunMode('Execute')">Execute</button>
+          <button class="mode-pill" data-mode="Preview" onclick="setRunMode('Preview')">Preview</button>
+          <button class="mode-pill" data-mode="RollbackPlan" onclick="setRunMode('RollbackPlan')">Rollback Plan</button>
+          <button class="mode-pill" data-mode="RollbackExecute" onclick="setRunMode('RollbackExecute')">Rollback Execute</button>
+        </div>
+      </div>
+      <div id="run-list"></div>
+    </aside>
+
+    <main id="main">
+      <div id="empty">
+        <div class="empty-card">
+          <div style="font-size:30px">🧭</div>
+          <h2>Nenhuma execução selecionada</h2>
+          <p>Selecione uma run à esquerda para abrir o resumo executivo, os indicadores operacionais e o detalhamento tabular.</p>
+        </div>
+      </div>
+
+      <div id="content">
+        <section class="hero">
+          <div class="hero-card">
+            <div class="eyebrow">Resumo executivo</div>
+            <div class="hero-main-title">
+              <span id="hero-mode" class="badge Preview">Preview</span>
+              <h2 id="hero-title">Run</h2>
+              <span id="hero-severity" class="sev ok">Estável</span>
+            </div>
+            <div class="hero-sub">
+              <span class="meta-chip" id="hero-target">-</span>
+              <span class="meta-chip" id="hero-start">-</span>
+              <span class="meta-chip" id="hero-end">-</span>
+            </div>
+            <div class="hero-support">
+              <div class="hero-note">
+                <div class="label">Itens analisados</div>
+                <div class="value" id="hero-total">0</div>
+              </div>
+              <div class="hero-note">
+                <div class="label">Status dominante</div>
+                <div class="value" id="hero-dominant">-</div>
+              </div>
+              <div class="hero-note">
+                <div class="label">Throughput</div>
+                <div class="value" id="hero-throughput">-</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="health-card">
+            <div class="health-top">
+              <div>
+                <div class="eyebrow">Índice da execução</div>
+                <div class="health-score" id="health-score">0</div>
+                <div class="health-label" id="health-label">-</div>
+                <div class="health-sub" id="health-sub">-</div>
+              </div>
+              <div class="ring" id="health-ring"><span id="health-ring-label">0%</span></div>
+            </div>
+            <div>
+              <div class="muted-text" style="margin-bottom:8px">Eficiência operacional</div>
+              <div class="progress-line"><i id="health-progress"></i></div>
+            </div>
+          </div>
+        </section>
+
+        <div id="fatal-banner" class="banner"></div>
+
+        <section class="kpis">
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <div class="kpi-label" id="kpi-primary-label">Ação principal</div>
+              <span class="kpi-delta info" id="kpi-primary-delta">0%</span>
+            </div>
+            <div class="kpi-value" id="kpi-primary-value">0</div>
+            <div class="kpi-sub" id="kpi-primary-sub">-</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <div class="kpi-label">Cobertura</div>
+              <span class="kpi-delta good" id="kpi-coverage-delta">0%</span>
+            </div>
+            <div class="kpi-value" id="kpi-coverage-value">0%</div>
+            <div class="kpi-sub" id="kpi-coverage-sub">Itens com mapeamento identificado</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <div class="kpi-label">Risco operacional</div>
+              <span class="kpi-delta warn" id="kpi-risk-delta">0%</span>
+            </div>
+            <div class="kpi-value" id="kpi-risk-value">0%</div>
+            <div class="kpi-sub" id="kpi-risk-sub">Proporção de alertas e erros no lote</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <div class="kpi-label">Erros críticos</div>
+              <span class="kpi-delta bad" id="kpi-errors-delta">0</span>
+            </div>
+            <div class="kpi-value" id="kpi-errors-value">0</div>
+            <div class="kpi-sub" id="kpi-errors-sub">Falhas que exigem revisão antes de seguir</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <div class="kpi-label">Avisos</div>
+              <span class="kpi-delta warn" id="kpi-warn-delta">0</span>
+            </div>
+            <div class="kpi-value" id="kpi-warn-value">0</div>
+            <div class="kpi-sub" id="kpi-warn-sub">Desvios sem falha fatal, mas com atrito operacional</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-head">
+              <div class="kpi-label">Duração</div>
+              <span class="kpi-delta info" id="kpi-duration-delta">0/s</span>
+            </div>
+            <div class="kpi-value" id="kpi-duration-value">-</div>
+            <div class="kpi-sub" id="kpi-duration-sub">Velocidade de processamento da execução</div>
+          </article>
+        </section>
+
+        <section class="analytics">
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Qualidade da execução</h3>
+                <p>Leitura percentual dos principais indicadores para avaliar cobertura, produtividade e risco.</p>
+              </div>
+              <span class="panel-tag" id="quality-tag">Base: 0 itens</span>
+            </div>
+            <div class="metric-list" id="quality-bars"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Distribuição por status</h3>
+                <p>Onde a run concentrou resultado, bloqueio ou necessidade de revisão.</p>
+              </div>
+              <span class="panel-tag" id="status-tag">0 categorias</span>
+            </div>
+            <div class="status-list" id="status-bars"></div>
+          </article>
+        </section>
+
+        <section class="analytics two-up">
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Insights automáticos</h3>
+                <p>Resumo orientado a decisão, sem exigir leitura bruta da tabela.</p>
+              </div>
+              <span class="panel-tag">BI assistido</span>
+            </div>
+            <div class="insights" id="insights"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Ficha da run</h3>
+                <p>Metadados da execução para auditoria, rastreio e validação contextual.</p>
+              </div>
+              <span class="panel-tag">Governança</span>
+            </div>
+            <div class="summary-grid" id="summary-grid"></div>
+          </article>
+        </section>
+
+        <section class="table-panel">
+          <div class="table-toolbar">
+            <div class="toolbar-top">
+              <div class="input-shell">
+                <input id="table-search" placeholder="Buscar arquivo, regra, caminho, status ou observação..." oninput="filterRows()">
+              </div>
+              <div class="filter-group">
+                <button class="filter-pill active" id="filter-all" onclick="setRowFilter('all')">Todos</button>
+                <button class="filter-pill" id="filter-success" onclick="setRowFilter('success')">Sucesso</button>
+                <button class="filter-pill" id="filter-warning" onclick="setRowFilter('warning')">Avisos</button>
+                <button class="filter-pill" id="filter-error" onclick="setRowFilter('error')">Erros</button>
+                <button class="filter-pill" id="filter-unmapped" onclick="setRowFilter('unmapped')">Sem regra</button>
+              </div>
+            </div>
+            <div class="toolbar-bottom">
+              <div class="muted-text" id="table-caption">0 itens</div>
+              <div class="legend">
+                <span>Sucesso = verde</span>
+                <span>Atenção = amarelo</span>
+                <span>Erro = vermelho</span>
+                <span>Rollback = violeta</span>
+              </div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="sortable" id="sort-t" onclick="sortRows('t')">Tipo</th>
+                  <th class="sortable" id="sort-s" onclick="sortRows('s')">Status</th>
+                  <th class="sortable" id="sort-n" onclick="sortRows('n')">Arquivo</th>
+                  <th class="sortable" id="sort-r" onclick="sortRows('r')">Regra</th>
+                  <th>Movimentação</th>
+                  <th class="sortable" id="sort-nt" onclick="sortRows('nt')">Observação</th>
+                </tr>
+              </thead>
+              <tbody id="table-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+const RUNS = [{"fatalError":"","targetRoot":"D:\\Downloads\\raiz","endedAt":"2026-03-28T03:16:33.3459131-03:00","warnings":0,"folderMoves":0,"previewRows":2,"skipped":0,"unmapped":0,"rolledBack":0,"moved":0,"startedAt":"2026-03-28T03:16:30.1865766-03:00","mapped":2,"durationMs":3150,"runId":"20260328_031630_264","rollbackRows":0,"journalRows":0,"errors":0,"found":2,"mode":"Preview"},{"fatalError":"","targetRoot":"D:\\Downloads\\raiz","endedAt":"2026-03-28T03:17:13.7766072-03:00","warnings":1,"folderMoves":0,"previewRows":0,"skipped":0,"unmapped":0,"rolledBack":0,"moved":2,"startedAt":"2026-03-28T03:16:34.4668545-03:00","mapped":0,"durationMs":39302,"runId":"20260328_031634_535","rollbackRows":0,"journalRows":2,"errors":0,"found":0,"mode":"Execute"}];
+const ITEMS = {"20260328_031630_264":[{"nt":"Movimentação planejada.","e":".ps1","s":"PLANNED","n":"dashboard.ps1","src":"D:\\Downloads\\raiz\\dashboard.ps1","t":"FILE","r":"ManualReviewFiles","dst":"D:\\99_Revisar_Manual\\Arquivos\\dashboard.ps1","st":"MOVE"},{"nt":"Movimentação planejada.","e":".ps1","s":"PLANNED","n":"engine.ps1","src":"D:\\Downloads\\raiz\\engine.ps1","t":"FILE","r":"ManualReviewFiles","dst":"D:\\99_Revisar_Manual\\Arquivos\\engine.ps1","st":"MOVE"}],"20260328_031634_535":[{"nt":"Arquivo movido com sucesso.","e":".ps1","s":"MOVED","n":"dashboard.ps1","src":"D:\\Downloads\\raiz\\dashboard.ps1","t":"FILE","r":"ManualReviewFiles","dst":"D:\\99_Revisar_Manual\\Arquivos\\dashboard.ps1","st":"MOVE_FILE"},{"nt":"Arquivo movido com sucesso.","e":".ps1","s":"MOVED","n":"engine.ps1","src":"D:\\Downloads\\raiz\\engine.ps1","t":"FILE","r":"ManualReviewFiles","dst":"D:\\99_Revisar_Manual\\Arquivos\\engine (5).ps1","st":"MOVE_FILE"}]};
+
+const STATUS_META = {
+  MOVED:{label:'Movido', tone:'ok'},
+  MOVED_FOLDER:{label:'Pasta movida', tone:'ok'},
+  PLANNED:{label:'Planejado', tone:'info'},
+  ALREADY_IN_DESTINATION:{label:'Já no destino', tone:'muted'},
+  UNMAPPED:{label:'Sem regra', tone:'warn'},
+  SOURCE_MISSING:{label:'Origem ausente', tone:'warn'},
+  ERROR:{label:'Erro', tone:'err'},
+  ROLLED_BACK:{label:'Rollback executado', tone:'violet'},
+  TARGET_OCCUPIED:{label:'Destino ocupado', tone:'err'},
+  SKIPPED:{label:'Ignorado', tone:'muted'}
+};
+
+const FILTER_KEYS = ['all','success','warning','error','unmapped'];
+let currentRunId = null;
+let currentRunModeFilter = 'all';
+let currentRowFilter = 'all';
+let currentSort = { key:null, asc:true };
+let visibleRows = [];
+
+function num(v){ return Number.isFinite(+v) ? +v : 0; }
+function txt(v){ return v == null ? '' : String(v); }
+function fmtInt(v){ return new Intl.NumberFormat('pt-BR').format(num(v)); }
+function fmtPct(v){ return `${(Number.isFinite(v) ? v : 0).toFixed(1)}%`; }
+function fmtDate(v){
+  const s = txt(v);
+  if(!s) return '-';
+  return s.replace('T',' ').slice(0,19);
+}
+function fmtDuration(ms){
+  ms = num(ms);
+  if(ms <= 0) return '-';
+  if(ms < 1000) return `${ms} ms`;
+  const sec = ms / 1000;
+  if(sec < 60) return `${sec.toFixed(1)} s`;
+  const min = Math.floor(sec / 60);
+  const rem = Math.round(sec % 60);
+  if(min < 60) return `${min} min ${rem}s`;
+  const hr = Math.floor(min / 60);
+  const minRem = min % 60;
+  return `${hr} h ${minRem} min`;
+}
+function safeHtml(v){
+  return txt(v)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;');
+}
+function shortPath(v, max = 68){
+  v = txt(v);
+  if(v.length <= max) return v;
+  const keep = Math.max(12, Math.floor((max - 3) / 2));
+  return `${v.slice(0, keep)}...${v.slice(-keep)}`;
+}
+function tailPath(v){
+  v = txt(v);
+  if(!v) return '-';
+  const parts = v.split(/\\|\//).filter(Boolean);
+  return parts.slice(-2).join('\\') || v;
+}
+function modeBadge(mode){ return `<span class="badge ${safeHtml(mode)}">${safeHtml(mode)}</span>`; }
+function toneFromStatus(status){ return (STATUS_META[status] || STATUS_META.SKIPPED).tone; }
+function labelFromStatus(status){ return (STATUS_META[status] || {label:status || 'Sem status'}).label; }
+function statusChip(status){
+  const meta = STATUS_META[status] || { label: txt(status || 'Sem status'), tone:'muted' };
+  return `<span class="status-chip ${meta.tone}"><span class="dot ${meta.tone}"></span>${safeHtml(meta.label)}</span>`;
+}
+function typeChip(type){
+  const folder = txt(type).toUpperCase() === 'FOLDER';
+  return `<span class="type-pill ${folder ? 'folder' : 'file'}">${folder ? 'FOLDER' : 'FILE'}</span>`;
+}
+function countBy(rows, key){
+  return rows.reduce((acc,row)=>{
+    const k = txt(row[key] || '');
+    acc[k] = (acc[k] || 0) + 1;
+    return acc;
+  },{});
+}
+function getRunRows(runId){ return Array.isArray(ITEMS[runId]) ? ITEMS[runId] : []; }
+function modePrimaryLabel(mode){
+  switch(mode){
+    case 'Execute': return 'Movidos';
+    case 'Preview': return 'Planejados';
+    case 'RollbackPlan': return 'Rollback planejado';
+    case 'RollbackExecute': return 'Restaurados';
+    default: return 'Ação principal';
+  }
+}
+function primaryCountForRun(run, counts){
+  switch(run.mode){
+    case 'Execute': return num(run.moved) + num(run.folderMoves) || num(counts.MOVED) + num(counts.MOVED_FOLDER);
+    case 'Preview': return num(counts.PLANNED) || num(run.previewRows) || num(run.mapped);
+    case 'RollbackPlan': return num(counts.PLANNED) || num(run.rollbackRows);
+    case 'RollbackExecute': return num(counts.ROLLED_BACK) || num(run.rolledBack);
+    default: return num(run.moved);
+  }
+}
+function warningCount(run, counts){
+  return Math.max(num(run.warnings), num(counts.UNMAPPED) + num(counts.SOURCE_MISSING) + num(counts.ALREADY_IN_DESTINATION) + num(counts.SKIPPED));
+}
+function errorCount(run, counts){
+  return Math.max(num(run.errors), num(counts.ERROR) + num(counts.TARGET_OCCUPIED));
+}
+function getCoverage(run, totalRows){
+  const found = num(run.found) || totalRows;
+  const mapped = num(run.mapped) || Math.max(totalRows - num(run.unmapped), 0);
+  return found > 0 ? (mapped / found) * 100 : 0;
+}
+function getRiskRate(totalRows, warn, err){
+  return totalRows > 0 ? ((warn + err) / totalRows) * 100 : 0;
+}
+function throughput(totalRows, durationMs){
+  const sec = num(durationMs) / 1000;
+  return sec > 0 ? totalRows / sec : 0;
+}
+function healthForRun(run, totalRows, primary, coverage, warn, err){
+  const success = totalRows > 0 ? (primary / totalRows) * 100 : 0;
+  const risk = getRiskRate(totalRows, warn, err);
+  let score = (success * 0.52) + (coverage * 0.33) - (risk * 0.45);
+  if(err > 0) score -= Math.min(18, err * 1.6);
+  if(txt(run.fatalError)) score -= 24;
+  score = Math.max(0, Math.min(100, Math.round(score)));
+  return score;
+}
+function healthLabel(score){
+  if(score >= 85) return { label:'Execução forte', tone:'ok', detail:'Alta previsibilidade operacional e baixo atrito.' };
+  if(score >= 65) return { label:'Execução saudável', tone:'ok', detail:'Boa estabilidade, mas ainda com pontos de revisão.' };
+  if(score >= 45) return { label:'Execução moderada', tone:'warn', detail:'Há sinais de atrito que merecem triagem.' };
+  return { label:'Execução crítica', tone:'err', detail:'Risco operacional elevado para seguir sem intervenção.' };
+}
+function topStatuses(counts){
+  return Object.entries(counts)
+    .filter(([k,v]) => k && v > 0)
+    .sort((a,b)=>b[1]-a[1])
+    .slice(0,5);
+}
+function buildRunMetrics(run){
+  const rows = getRunRows(run.runId);
+  const counts = countBy(rows, 's');
+  const totalRows = rows.length || num(run.found) || num(run.previewRows) || num(run.journalRows) || num(run.rollbackRows) || 0;
+  const primary = primaryCountForRun(run, counts);
+  const warn = warningCount(run, counts);
+  const err = errorCount(run, counts);
+  const coverage = getCoverage(run, totalRows);
+  const risk = getRiskRate(totalRows, warn, err);
+  const speed = throughput(totalRows, run.durationMs);
+  const score = healthForRun(run, totalRows, primary, coverage, warn, err);
+  const health = healthLabel(score);
+  const dominant = topStatuses(counts)[0];
+  return {
+    run, rows, counts, totalRows, primary, warn, err, coverage, risk, speed, score, health,
+    dominantStatus: dominant ? dominant[0] : '',
+    dominantCount: dominant ? dominant[1] : 0
+  };
+}
+function sevBadge(metrics){
+  return `<span class="sev ${metrics.health.tone}">${safeHtml(metrics.health.label)}</span>`;
+}
+function setRunMode(mode){
+  currentRunModeFilter = mode;
+  document.querySelectorAll('.mode-pill').forEach(btn=>btn.classList.toggle('active', btn.dataset.mode === mode));
+  renderSidebar();
+}
+function sidebarRuns(){
+  const q = txt(document.getElementById('run-search').value).toLowerCase();
+  return RUNS.filter(run=>{
+    if(currentRunModeFilter !== 'all' && run.mode !== currentRunModeFilter) return false;
+    if(!q) return true;
+    return [run.runId, run.mode, run.targetRoot, run.startedAt].join(' ').toLowerCase().includes(q);
+  });
+}
+function renderSidebar(){
+  const list = document.getElementById('run-list');
+  const runs = sidebarRuns();
+  document.getElementById('run-counter').textContent = fmtInt(runs.length);
+  document.getElementById('meta-runs').textContent = fmtInt(RUNS.length);
+  if(!runs.length){
+    list.innerHTML = `<div class="table-empty">Nenhuma run encontrada para o filtro atual.</div>`;
+    return;
+  }
+  list.innerHTML = runs.map(run=>{
+    const m = buildRunMetrics(run);
+    return `
+      <div class="run-card ${currentRunId===run.runId?'active':''}" onclick="selectRun('${safeHtml(run.runId)}')">
+        <div class="run-top">
+          <div class="run-main">
+            ${modeBadge(run.mode)}
+            <div class="run-id">${safeHtml(run.runId)}</div>
+            <div class="run-target" title="${safeHtml(run.targetRoot)}">${safeHtml(shortPath(run.targetRoot || '-', 42))}</div>
+            <div class="run-date">${safeHtml(fmtDate(run.startedAt))}</div>
+          </div>
+          ${sevBadge(m)}
+        </div>
+        <div class="run-kpis">
+          <div class="run-mini"><div class="v">${fmtInt(m.primary)}</div><div class="l">${safeHtml(modePrimaryLabel(run.mode))}</div></div>
+          <div class="run-mini"><div class="v">${fmtInt(m.warn)}</div><div class="l">Avisos</div></div>
+          <div class="run-mini"><div class="v">${fmtInt(m.err)}</div><div class="l">Erros</div></div>
+        </div>
+      </div>`;
+  }).join('');
+
+  if(!currentRunId || !RUNS.some(r=>r.runId === currentRunId)){
+    selectRun(runs[0].runId);
+  } else if(!runs.some(r=>r.runId === currentRunId)){
+    selectRun(runs[0].runId);
+  }
+}
+function selectRun(runId){
+  currentRunId = runId;
+  currentRowFilter = 'all';
+  currentSort = { key:null, asc:true };
+  document.getElementById('table-search').value = '';
+  renderSidebar();
+  renderRun();
+}
+function renderRun(){
+  const run = RUNS.find(r=>r.runId === currentRunId);
+  if(!run){
+    document.getElementById('content').style.display = 'none';
+    document.getElementById('empty').style.display = 'grid';
+    return;
+  }
+
+  document.getElementById('empty').style.display = 'none';
+  document.getElementById('content').style.display = 'flex';
+
+  const m = buildRunMetrics(run);
+  const started = fmtDate(run.startedAt);
+  const ended = fmtDate(run.endedAt);
+  const primaryLabel = modePrimaryLabel(run.mode);
+  const throughputLabel = m.speed > 0 ? `${m.speed.toFixed(1)} itens/s` : '-';
+  const dominant = m.dominantStatus ? `${labelFromStatus(m.dominantStatus)} · ${fmtInt(m.dominantCount)}` : 'Sem dominância';
+
+  document.getElementById('hero-mode').className = `badge ${safeHtml(run.mode)}`;
+  document.getElementById('hero-mode').textContent = run.mode;
+  document.getElementById('hero-title').textContent = run.runId;
+  document.getElementById('hero-severity').className = `sev ${m.health.tone}`;
+  document.getElementById('hero-severity').textContent = m.health.label;
+  document.getElementById('hero-target').textContent = run.targetRoot || '-';
+  document.getElementById('hero-start').textContent = `Início · ${started}`;
+  document.getElementById('hero-end').textContent = `Fim · ${ended}`;
+  document.getElementById('hero-total').textContent = fmtInt(m.totalRows);
+  document.getElementById('hero-dominant').textContent = dominant;
+  document.getElementById('hero-throughput').textContent = throughputLabel;
+
+  document.getElementById('health-score').textContent = String(m.score);
+  document.getElementById('health-label').textContent = m.health.label;
+  document.getElementById('health-sub').textContent = m.health.detail;
+  document.getElementById('health-ring-label').textContent = `${m.score}%`;
+  document.getElementById('health-ring').style.background = `conic-gradient(var(--accent) ${Math.round(m.score * 3.6)}deg, rgba(59,130,246,.18) 0deg)`;
+  document.getElementById('health-progress').style.width = `${m.score}%`;
+
+  const fatalBanner = document.getElementById('fatal-banner');
+  if(txt(run.fatalError)){
+    fatalBanner.style.display = 'block';
+    fatalBanner.innerHTML = `<strong>Falha fatal registrada.</strong><div style="margin-top:8px;line-height:1.6">${safeHtml(run.fatalError)}</div>`;
+  } else {
+    fatalBanner.style.display = 'none';
+    fatalBanner.innerHTML = '';
+  }
+
+  const primaryPct = m.totalRows > 0 ? (m.primary / m.totalRows) * 100 : 0;
+  document.getElementById('kpi-primary-label').textContent = primaryLabel;
+  document.getElementById('kpi-primary-value').textContent = fmtInt(m.primary);
+  document.getElementById('kpi-primary-delta').textContent = fmtPct(primaryPct);
+  document.getElementById('kpi-primary-sub').textContent = `${fmtInt(m.totalRows)} itens na base desta run.`;
+
+  document.getElementById('kpi-coverage-value').textContent = fmtPct(m.coverage);
+  document.getElementById('kpi-coverage-delta').textContent = fmtPct(m.coverage);
+  document.getElementById('kpi-coverage-sub').textContent = `${fmtInt(num(run.mapped) || Math.max(m.totalRows - num(run.unmapped), 0))} itens com regra associada.`;
+
+  document.getElementById('kpi-risk-value').textContent = fmtPct(m.risk);
+  document.getElementById('kpi-risk-delta').textContent = fmtPct(m.risk);
+  document.getElementById('kpi-risk-sub').textContent = `${fmtInt(m.warn + m.err)} itens com fricção operacional.`;
+
+  document.getElementById('kpi-errors-value').textContent = fmtInt(m.err);
+  document.getElementById('kpi-errors-delta').textContent = fmtInt(m.err);
+  document.getElementById('kpi-errors-sub').textContent = m.err > 0 ? 'Priorize revisão antes de automatizar novo lote.' : 'Sem falhas críticas reportadas nesta execução.';
+
+  document.getElementById('kpi-warn-value').textContent = fmtInt(m.warn);
+  document.getElementById('kpi-warn-delta').textContent = fmtInt(m.warn);
+  document.getElementById('kpi-warn-sub').textContent = m.warn > 0 ? 'Há exceções que podem reduzir a confiança do fluxo.' : 'Sem alertas relevantes no lote.';
+
+  document.getElementById('kpi-duration-value').textContent = fmtDuration(run.durationMs);
+  document.getElementById('kpi-duration-delta').textContent = throughputLabel;
+  document.getElementById('kpi-duration-sub').textContent = m.speed > 0 ? `Tempo médio por item: ${(run.durationMs / Math.max(m.totalRows,1)).toFixed(1)} ms.` : 'Execução sem tempo mensurável.';
+
+  renderQualityBars(run, m);
+  renderStatusBars(m);
+  renderInsights(run, m);
+  renderSummary(run, m);
+  setRowFilter('all');
+}
+function renderQualityBars(run, m){
+  document.getElementById('quality-tag').textContent = `Base: ${fmtInt(m.totalRows)} itens`;
+  const list = [
+    {name:'Cobertura do mapeamento', pct:m.coverage, tone:'info'},
+    {name:'Resultado principal', pct:m.totalRows > 0 ? (m.primary / m.totalRows) * 100 : 0, tone:'ok'},
+    {name:'Avisos no lote', pct:m.totalRows > 0 ? (m.warn / m.totalRows) * 100 : 0, tone:'warn'},
+    {name:'Erros no lote', pct:m.totalRows > 0 ? (m.err / m.totalRows) * 100 : 0, tone:'err'},
+    {name:'Eficiência da execução', pct:m.score, tone:m.score >= 65 ? 'ok' : (m.score >= 45 ? 'warn' : 'err')}
+  ];
+  document.getElementById('quality-bars').innerHTML = list.map(item=>`
+    <div class="metric-row">
+      <div class="name">${safeHtml(item.name)}</div>
+      <div class="metric-bar"><span class="${item.tone}" style="width:${Math.max(0, Math.min(item.pct, 100))}%"></span></div>
+      <div class="pct">${fmtPct(item.pct)}</div>
+    </div>`).join('');
+}
+function renderStatusBars(m){
+  const ranked = topStatuses(m.counts);
+  document.getElementById('status-tag').textContent = `${fmtInt(ranked.length)} categorias visíveis`;
+  if(!ranked.length){
+    document.getElementById('status-bars').innerHTML = `<div class="table-empty">Sem linhas detalhadas para esta run.</div>`;
+    return;
+  }
+  document.getElementById('status-bars').innerHTML = ranked.map(([status,count])=>{
+    const pct = m.totalRows > 0 ? (count / m.totalRows) * 100 : 0;
+    const tone = toneFromStatus(status);
+    return `
+      <div class="status-item">
+        <div class="status-main">
+          <div class="status-title"><span class="dot ${tone}"></span>${safeHtml(labelFromStatus(status))}</div>
+          <div class="status-sub">${safeHtml(status)}</div>
+        </div>
+        <div class="status-value">
+          <div class="v">${fmtInt(count)}</div>
+          <div class="l">${fmtPct(pct)}</div>
+        </div>
+      </div>`;
+  }).join('');
+}
+function insightTemplate(title, value){
+  return `<div class="insight"><div class="t">${safeHtml(title)}</div><div class="v">${safeHtml(value)}</div></div>`;
+}
+function renderInsights(run, m){
+  const items = [];
+  if(m.score >= 85){
+    items.push(insightTemplate('Leitura executiva', `A run apresentou desempenho forte, com ${fmtPct(m.coverage)} de cobertura e risco de ${fmtPct(m.risk)}.`));
+  } else if(m.score >= 65){
+    items.push(insightTemplate('Leitura executiva', `A execução segue saudável, mas ${fmtInt(m.warn + m.err)} itens pedem revisão para elevar confiança operacional.`));
+  } else if(m.score >= 45){
+    items.push(insightTemplate('Leitura executiva', `A run é funcional, porém o atrito operacional já compromete a previsibilidade do fluxo.`));
+  } else {
+    items.push(insightTemplate('Leitura executiva', `A execução está crítica. O lote concentra bloqueios suficientes para inviabilizar escala sem intervenção.`));
+  }
+
+  if(num(run.unmapped) > 0 || num(m.counts.UNMAPPED) > 0){
+    const unmapped = Math.max(num(run.unmapped), num(m.counts.UNMAPPED));
+    items.push(insightTemplate('Cobertura de regras', `${fmtInt(unmapped)} itens ficaram sem regra. Este é o principal vetor de perda de automação.`));
+  } else {
+    items.push(insightTemplate('Cobertura de regras', `Cobertura consistente: a maior parte da base recebeu mapeamento válido.`));
+  }
+
+  const dominant = m.dominantStatus ? `${labelFromStatus(m.dominantStatus)} (${fmtInt(m.dominantCount)})` : 'Nenhum status dominante';
+  items.push(insightTemplate('Padrão dominante', `O comportamento mais frequente desta run foi ${dominant}.`));
+
+  if(m.err > 0){
+    items.push(insightTemplate('Ponto de atenção', `${fmtInt(m.err)} erros críticos foram detectados. Priorize tratamento antes de rodar lotes maiores.`));
+  } else if(m.warn > 0) {
+    items.push(insightTemplate('Ponto de atenção', `${fmtInt(m.warn)} avisos sugerem inconsistências não fatais, mas relevantes para auditoria.`));
+  } else {
+    items.push(insightTemplate('Ponto de atenção', 'Nenhum erro ou alerta significativo foi identificado nos metadados desta execução.'));
+  }
+
+  document.getElementById('insights').innerHTML = items.join('');
+}
+function renderSummary(run, m){
+  const grid = document.getElementById('summary-grid');
+  const items = [
+    ['Run ID', run.runId],
+    ['Modo', run.mode],
+    ['Início', fmtDate(run.startedAt)],
+    ['Fim', fmtDate(run.endedAt)],
+    ['Target Root', run.targetRoot || '-'],
+    ['Throughput', m.speed > 0 ? `${m.speed.toFixed(2)} itens/s` : '-'],
+    ['Itens encontrados', fmtInt(num(run.found) || m.totalRows)],
+    ['Movimentos de pasta', fmtInt(num(run.folderMoves))]
+  ];
+  grid.innerHTML = items.map(([k,v])=>`<div class="summary-item"><div class="k">${safeHtml(k)}</div><div class="v">${safeHtml(v)}</div></div>`).join('');
+}
+function setRowFilter(filter){
+  currentRowFilter = filter;
+  FILTER_KEYS.forEach(k=>document.getElementById(`filter-${k}`).classList.toggle('active', k === filter));
+  filterRows();
+}
+function rowMatchesFilter(row){
+  const status = txt(row.s);
+  if(currentRowFilter === 'success') return ['MOVED','MOVED_FOLDER','PLANNED','ROLLED_BACK'].includes(status);
+  if(currentRowFilter === 'warning') return ['UNMAPPED','SOURCE_MISSING','ALREADY_IN_DESTINATION','SKIPPED'].includes(status) || txt(row.nt).toLowerCase().includes('colis');
+  if(currentRowFilter === 'error') return ['ERROR','TARGET_OCCUPIED'].includes(status);
+  if(currentRowFilter === 'unmapped') return ['UNMAPPED'].includes(status);
+  return true;
+}
+function filterRows(){
+  const rows = getRunRows(currentRunId);
+  const q = txt(document.getElementById('table-search').value).toLowerCase();
+  visibleRows = rows.filter(row=>{
+    if(!rowMatchesFilter(row)) return false;
+    if(!q) return true;
+    return [row.n,row.r,row.src,row.dst,row.s,row.e,row.nt,row.st].join(' ').toLowerCase().includes(q);
+  });
+  applySort();
+  renderTable();
+}
+function sortRows(key){
+  currentSort = currentSort.key === key ? { key, asc: !currentSort.asc } : { key, asc:true };
+  document.querySelectorAll('thead th').forEach(th=>th.classList.remove('sorted'));
+  const th = document.getElementById(`sort-${key}`);
+  if(th) th.classList.add('sorted');
+  applySort();
+  renderTable();
+}
+function applySort(){
+  if(!currentSort.key) return;
+  const dir = currentSort.asc ? 1 : -1;
+  visibleRows.sort((a,b)=>txt(a[currentSort.key]).localeCompare(txt(b[currentSort.key]), 'pt-BR', { numeric:true, sensitivity:'base' }) * dir);
+}
+function noteText(row){
+  const parts = [txt(row.nt), txt(row.st)].filter(Boolean);
+  return parts.join(' · ') || '-';
+}
+function renderTable(){
+  const body = document.getElementById('table-body');
+  document.getElementById('table-caption').textContent = `${fmtInt(visibleRows.length)} itens após filtros`;
+  if(!visibleRows.length){
+    body.innerHTML = `<tr><td colspan="6" class="table-empty">Nenhum item corresponde aos filtros atuais.</td></tr>`;
+    return;
+  }
+  const cap = visibleRows.slice(0, 2500);
+  body.innerHTML = cap.map(row=>`
+    <tr>
+      <td>${typeChip(row.t)}</td>
+      <td>${statusChip(row.s)}</td>
+      <td>
+        <div class="file-main">
+          <div class="file-name" title="${safeHtml(row.n)}">${safeHtml(row.n || '-')}</div>
+          <div class="file-ext">${safeHtml(row.e || 'sem extensão')}</div>
+        </div>
+      </td>
+      <td>
+        <div class="rule-cell">
+          <div class="file-name" style="font-size:12px">${safeHtml(row.r || 'Sem regra aplicada')}</div>
+          <div class="muted-text">Estratégia: ${safeHtml(row.st || '-')}</div>
+        </div>
+      </td>
+      <td>
+        <div class="path-stack">
+          <div class="path-line"><span class="path-label">Origem</span><span class="path-text" title="${safeHtml(row.src)}">${safeHtml(shortPath(row.src || '-', 72))}</span></div>
+          <div class="path-line"><span class="path-label">Destino</span><span class="path-text" title="${safeHtml(row.dst)}">${safeHtml(shortPath(row.dst || '-', 72))}</span></div>
+        </div>
+      </td>
+      <td><div class="note">${safeHtml(noteText(row))}</div></td>
+    </tr>`).join('');
+  if(visibleRows.length > 2500){
+    body.innerHTML += `<tr><td colspan="6" class="table-empty">Exibindo 2.500 linhas de ${fmtInt(visibleRows.length)}. Refine os filtros para aprofundar a análise.</td></tr>`;
+  }
+}
+
+renderSidebar();
+if(RUNS.length && !currentRunId){
+  selectRun(RUNS[0].runId);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+[04:39:19] [INFO] Motor iniciado em modo: RollbackExecute
+[04:39:19] [INFO] RulesPath: C:\dev\auto-organizer-windows\mnt\data\auto-organizer-windows\rules.json
+[04:39:19] [INFO] SourceScopeRoot: D:\Downloads\raiz
+[04:39:19] [INFO] ManagedRoot: D:\
+[04:39:19] [INFO] RunDir: C:\dev\auto-organizer-windows\mnt\data\auto-organizer-windows\_shared\runs\rollback_execute_last
+[04:39:19] [SUCCESS] Rollback executado. Journal salvo em: C:\dev\auto-organizer-windows\mnt\data\auto-organizer-windows\_shared\runs\rollback_execute_last\rollback-journal.csv
+[04:39:19] [SUCCESS] Processo finalizado.

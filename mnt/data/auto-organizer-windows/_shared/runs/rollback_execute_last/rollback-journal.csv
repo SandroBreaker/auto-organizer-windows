@@ -1,0 +1,4 @@
+﻿"RollbackExecuteRunId","Timestamp","ItemType","SourcePath","RestoredPath","FileName","Extension","RuleName","Status","Note"
+"20260331_043918_953","2026-03-31T04:39:19.3331459-03:00","FOLDER","D:\02_Trabalho_e_Documentos\TXT_MD_SRT_RTF\_TXT_EXPORT__raiz","D:\Downloads\raiz\_TXT_EXPORT__raiz","_TXT_EXPORT__raiz","","TextExportFolderDetection","ROLLED_BACK","Item restaurado com sucesso."
+"20260331_043918_953","2026-03-31T04:39:19.3781679-03:00","FOLDER","D:\06_Web_Capturas\Assets\Análise de Projeto React_files","D:\Downloads\raiz\Análise de Projeto React_files","Análise de Projeto React_files","","WebCaptureFolderDetection","ROLLED_BACK","Item restaurado com sucesso."
+"20260331_043918_953","2026-03-31T04:39:19.3839484-03:00","FOLDER","D:\04_Projetos_e_Codigo\Pastas_Projeto\monitor","D:\Downloads\raiz\UIUX_Ajustado_WinForms\monitor","monitor","","ProjectFolderDetection","ROLLED_BACK","Item restaurado com sucesso."

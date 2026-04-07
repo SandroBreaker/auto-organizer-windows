@@ -1,0 +1,7 @@
+[04:39:01] [INFO] Motor iniciado em modo: RollbackPlan
+[04:39:01] [INFO] RulesPath: C:\dev\auto-organizer-windows\mnt\data\auto-organizer-windows\rules.json
+[04:39:01] [INFO] SourceScopeRoot: D:\Downloads\raiz
+[04:39:01] [INFO] ManagedRoot: D:\
+[04:39:01] [INFO] RunDir: C:\dev\auto-organizer-windows\mnt\data\auto-organizer-windows\_shared\runs\rollback_plan_last
+[04:39:02] [SUCCESS] Plano de rollback gerado: C:\dev\auto-organizer-windows\mnt\data\auto-organizer-windows\_shared\runs\rollback_plan_last\rollback-plan.csv
+[04:39:02] [SUCCESS] Processo finalizado.

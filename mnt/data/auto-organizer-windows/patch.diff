@@ -1,0 +1,394 @@
+--- engine.ps1
++++ engine.ps1
+@@ -2064,6 +2064,205 @@
+     return (Resolve-AppPath -PathValue '.\04_Projetos_e_Codigo\Pastas_Projeto' -BasePath (Get-ManagedResolveBasePath))
+ }
+ 
++function Get-WebCaptureFoldersDestination {
++    param([Parameter(Mandatory = $true)]$Config)
++
++    return (Resolve-AppPath -PathValue '.\06_Web_Capturas\Assets' -BasePath (Get-ManagedResolveBasePath))
++}
++
++function Get-TextExportFoldersDestination {
++    param([Parameter(Mandatory = $true)]$Config)
++
++    return (Resolve-AppPath -PathValue '.\02_Trabalho_e_Documentos\TXT_MD_SRT_RTF' -BasePath (Get-ManagedResolveBasePath))
++}
++
++function Get-PortableFoldersDestination {
++    param([Parameter(Mandatory = $true)]$Config)
++
++    return (Resolve-AppPath -PathValue '.\01_Software_e_Instaladores\Ferramentas_Portateis' -BasePath (Get-ManagedResolveBasePath))
++}
++
++function Test-WebCaptureFolderSignature {
++    param([Parameter(Mandatory = $true)][string]$DirectoryPath)
++
++    if (-not (Test-Path -LiteralPath $DirectoryPath -PathType Container)) {
++        return [pscustomobject]@{
++            IsMatch = $false
++            Reason  = ''
++        }
++    }
++
++    $folderName = Split-Path -Path $DirectoryPath -Leaf
++    if (-not [string]::IsNullOrWhiteSpace($folderName) -and $folderName.ToLowerInvariant().EndsWith('_files')) {
++        return [pscustomobject]@{
++            IsMatch = $true
++            Reason  = "Pasta companheira de captura web detectada pelo padrão '*_files'."
++        }
++    }
++
++    $savedResourceCount = 0
++    $htmlCount = 0
++    $assetCount = 0
++
++    Get-ChildItem -LiteralPath $DirectoryPath -Force -ErrorAction SilentlyContinue | ForEach-Object {
++        if ($_.PSIsContainer) {
++            return
++        }
++
++        $fileName = [string]$_.Name
++        $extension = ([string]$_.Extension).ToLowerInvariant()
++
++        if ($fileName -like 'saved_resource*.html') {
++            $savedResourceCount++
++        }
++
++        if ($extension -in @('.html', '.htm', '.mhtml')) {
++            $htmlCount++
++        }
++
++        if ($extension -in @('.css', '.js', '.map', '.svg', '.download', '.baixados')) {
++            $assetCount++
++        }
++    }
++
++    if ($savedResourceCount -ge 1) {
++        return [pscustomobject]@{
++            IsMatch = $true
++            Reason  = "Captura web detectada por arquivo 'saved_resource*.html'."
++        }
++    }
++
++    if (($htmlCount -ge 1) -and ($assetCount -ge 2)) {
++        return [pscustomobject]@{
++            IsMatch = $true
++            Reason  = "Captura web detectada por combinação de HTML e múltiplos assets web."
++        }
++    }
++
++    return [pscustomobject]@{
++        IsMatch = $false
++        Reason  = ''
++    }
++}
++
++function Test-TextExportFolderSignature {
++    param([Parameter(Mandatory = $true)][string]$DirectoryPath)
++
++    if (-not (Test-Path -LiteralPath $DirectoryPath -PathType Container)) {
++        return [pscustomobject]@{
++            IsMatch = $false
++            Reason  = ''
++        }
++    }
++
++    $folderName = Split-Path -Path $DirectoryPath -Leaf
++    if (-not [string]::IsNullOrWhiteSpace($folderName) -and $folderName.ToLowerInvariant().StartsWith('_txt_export__')) {
++        return [pscustomobject]@{
++            IsMatch = $true
++            Reason  = "Exportação textual detectada pelo prefixo '_TXT_EXPORT__'."
++        }
++    }
++
++    return [pscustomobject]@{
++        IsMatch = $false
++        Reason  = ''
++    }
++}
++
++function Test-PortableFolderSignature {
++    param([Parameter(Mandatory = $true)][string]$DirectoryPath)
++
++    if (-not (Test-Path -LiteralPath $DirectoryPath -PathType Container)) {
++        return [pscustomobject]@{
++            IsMatch = $false
++            Reason  = ''
++        }
++    }
++
++    $folderName = Split-Path -Path $DirectoryPath -Leaf
++    if (-not [string]::IsNullOrWhiteSpace($folderName) -and $folderName.Equals('platform-tools', [System.StringComparison]::OrdinalIgnoreCase)) {
++        return [pscustomobject]@{
++            IsMatch = $true
++            Reason  = "Ferramenta portátil detectada pelo nome 'platform-tools'."
++        }
++    }
++
++    $portableSignalCount = 0
++    $hasBinarySignal = $false
++
++    Get-ChildItem -LiteralPath $DirectoryPath -File -Force -ErrorAction SilentlyContinue | ForEach-Object {
++        $extension = ([string]$_.Extension).ToLowerInvariant()
++        if ($extension -in @('.exe', '.dll', '.ini', '.json', '.yaml', '.yml', '.bat', '.cmd')) {
++            $portableSignalCount++
++        }
++
++        if ($extension -in @('.exe', '.dll', '.bat', '.cmd')) {
++            $hasBinarySignal = $true
++        }
++    }
++
++    if ($hasBinarySignal -and $portableSignalCount -ge 2) {
++        return [pscustomobject]@{
++            IsMatch = $true
++            Reason  = "Ferramenta portátil detectada por combinação de binários e arquivos de suporte na raiz."
++        }
++    }
++
++    return [pscustomobject]@{
++        IsMatch = $false
++        Reason  = ''
++    }
++}
++
++function Get-AutoFolderClassification {
++    param(
++        [Parameter(Mandatory = $true)]$Config,
++        [Parameter(Mandatory = $true)][string]$DirectoryPath
++    )
++
++    $projectSignature = Test-ProjectFolderSignature -DirectoryPath $DirectoryPath
++    if ([bool]$projectSignature.IsProject) {
++        return [pscustomobject]@{
++            RuleName        = 'ProjectFolderDetection'
++            Destination     = (Get-ProjectFoldersDestination -Config $Config)
++            DetectionLabel  = 'Pasta de projeto detectada automaticamente.'
++            DetectionReason = [string]$projectSignature.Reason
++        }
++    }
++
++    $webCaptureSignature = Test-WebCaptureFolderSignature -DirectoryPath $DirectoryPath
++    if ([bool]$webCaptureSignature.IsMatch) {
++        return [pscustomobject]@{
++            RuleName        = 'WebCaptureFolderDetection'
++            Destination     = (Get-WebCaptureFoldersDestination -Config $Config)
++            DetectionLabel  = 'Pasta de captura web detectada automaticamente.'
++            DetectionReason = [string]$webCaptureSignature.Reason
++        }
++    }
++
++    $textExportSignature = Test-TextExportFolderSignature -DirectoryPath $DirectoryPath
++    if ([bool]$textExportSignature.IsMatch) {
++        return [pscustomobject]@{
++            RuleName        = 'TextExportFolderDetection'
++            Destination     = (Get-TextExportFoldersDestination -Config $Config)
++            DetectionLabel  = 'Pasta de exportação textual detectada automaticamente.'
++            DetectionReason = [string]$textExportSignature.Reason
++        }
++    }
++
++    $portableSignature = Test-PortableFolderSignature -DirectoryPath $DirectoryPath
++    if ([bool]$portableSignature.IsMatch) {
++        return [pscustomobject]@{
++            RuleName        = 'PortableFolderDetection'
++            Destination     = (Get-PortableFoldersDestination -Config $Config)
++            DetectionLabel  = 'Pasta de ferramenta portátil detectada automaticamente.'
++            DetectionReason = [string]$portableSignature.Reason
++        }
++    }
++
++    return $null
++}
++
+ function Test-ProjectFolderSignature {
+     param([Parameter(Mandatory = $true)][string]$DirectoryPath)
+ 
+@@ -2150,6 +2349,21 @@
+         return [pscustomobject]@{
+             IsProject = $true
+             Reason    = "Marcador '.git' encontrado na raiz."
++        }
++    }
++
++    $explicitRootMarkers = @(
++        @{ Name = 'readme.md';     Reason = "Marcador 'README.md' encontrado na raiz." },
++        @{ Name = 'tsconfig.json'; Reason = "Marcador 'tsconfig.json' encontrado na raiz." },
++        @{ Name = 'index.html';    Reason = "Marcador 'index.html' encontrado na raiz." }
++    )
++
++    foreach ($marker in $explicitRootMarkers) {
++        if (HasProjectFile $marker.Name) {
++            return [pscustomobject]@{
++                IsProject = $true
++                Reason    = [string]$marker.Reason
++            }
+         }
+     }
+ 
+@@ -2257,11 +2471,10 @@
+         [string[]]$ExistingProtectedRoots = @()
+     )
+ 
+-    $destination = Get-ProjectFoldersDestination -Config $Config
+     $exclusions = Get-ScriptExclusions
+     $seen = @{}
+     $rawCandidates = New-Object System.Collections.Generic.List[object]
+-    $projectCandidates = New-Object System.Collections.Generic.List[object]
++    $autoCandidates = New-Object System.Collections.Generic.List[object]
+     $protectedRoots = @(ConvertTo-UniqueStringArray -Values $ExistingProtectedRoots)
+ 
+     foreach ($sourceRoot in @($Config.SourcePaths)) {
+@@ -2347,8 +2560,8 @@
+             continue
+         }
+ 
+-        $signature = Test-ProjectFolderSignature -DirectoryPath $candidatePath
+-        if (-not [bool]$signature.IsProject) {
++        $classification = Get-AutoFolderClassification -Config $Config -DirectoryPath $candidatePath
++        if ($null -eq $classification) {
+             continue
+         }
+ 
+@@ -2357,20 +2570,21 @@
+             continue
+         }
+ 
+-        [void]$projectCandidates.Add([pscustomobject]@{
++        [void]$autoCandidates.Add([pscustomobject]@{
+             SourceRoot      = [string]$candidate.SourceRoot
+             SourcePath      = $candidatePath
+             FolderName      = $folderName
+-            RuleName        = 'ProjectFolderDetection'
+-            Destination     = $destination
+-            DetectionReason = [string]$signature.Reason
++            RuleName        = [string]$classification.RuleName
++            Destination     = [string]$classification.Destination
++            DetectionLabel  = [string]$classification.DetectionLabel
++            DetectionReason = [string]$classification.DetectionReason
+         })
+ 
+         $protectedRoots += $canonicalCandidatePath
+         $protectedRoots = @(ConvertTo-UniqueStringArray -Values $protectedRoots)
+     }
+ 
+-    return $projectCandidates
++    return $autoCandidates
+ }
+ 
+ function Get-ProtectedFolderRoots {
+@@ -2445,10 +2659,24 @@
+         $plannedDestination = Join-Path $folderCandidate.Destination $folderCandidate.FolderName
+         $samePath = Test-PathsEqual -Left ([string]$folderCandidate.SourcePath) -Right ([string]$plannedDestination)
+         $folderNote = if (
++            ($folderCandidate.PSObject.Properties.Name -contains 'DetectionLabel') -and
++            -not [string]::IsNullOrWhiteSpace([string]$folderCandidate.DetectionLabel)
++        ) {
++            if (
++                ($folderCandidate.PSObject.Properties.Name -contains 'DetectionReason') -and
++                -not [string]::IsNullOrWhiteSpace([string]$folderCandidate.DetectionReason)
++            ) {
++                "$([string]$folderCandidate.DetectionLabel) $([string]$folderCandidate.DetectionReason)"
++            }
++            else {
++                [string]$folderCandidate.DetectionLabel
++            }
++        }
++        elseif (
+             ($folderCandidate.PSObject.Properties.Name -contains 'DetectionReason') -and
+             -not [string]::IsNullOrWhiteSpace([string]$folderCandidate.DetectionReason)
+         ) {
+-            "Pasta de projeto detectada automaticamente. $([string]$folderCandidate.DetectionReason)"
++            "Pasta detectada automaticamente. $([string]$folderCandidate.DetectionReason)"
+         }
+         elseif ([string]$folderCandidate.RuleName -eq 'ProjectFolderDetection') {
+             'Pasta de projeto detectada automaticamente.'
+--- rules.json
++++ rules.json
+@@ -355,6 +355,20 @@
+       "Destination": ".\\04_Projetos_e_Codigo\\Arquivos_Soltos"
+     },
+     {
++      "Name": "GlobalProjectArtifacts",
++      "Extensions": [
++        ".sln",
++        ".csproj",
++        ".vbproj",
++        ".fsproj",
++        ".props",
++        ".targets",
++        ".diff",
++        ".patch"
++      ],
++      "Destination": ".\\04_Projetos_e_Codigo\\Arquivos_Soltos"
++    },
++    {
+       "Name": "PDF",
+       "Extensions": [
+         ".pdf"
+@@ -484,6 +498,13 @@
+         ".woff2",
+         ".ttf",
+         ".eot"
++      ],
++      "Destination": ".\\06_Web_Capturas\\Assets"
++    },
++    {
++      "Name": "WebDownloadedAssets",
++      "Extensions": [
++        ".baixados"
+       ],
+       "Destination": ".\\06_Web_Capturas\\Assets"
+     },
+@@ -556,7 +577,9 @@
+         ".crdownload",
+         ".part",
+         ".partial",
+-        ".tmp"
++        ".tmp",
++        ".download",
++        ".temp"
+       ],
+       "Destination": ".\\08_Temporario\\Downloads_Parciais"
+     }
+--- README.md
++++ README.md
+@@ -22,7 +22,7 @@
+ 
+ ## 1. O que a ferramenta faz
+ 
+-Varre uma pasta de origem, classifica arquivos e pastas com base em `rules.json` e os move para uma **árvore fixa de organização em `D:\`**. Ao final, remove automaticamente as pastas que ficaram vazias na origem.
++Varre qualquer pasta de origem, detecta automaticamente pastas-projeto e pastas especiais, classifica os arquivos restantes com base em `rules.json` e move tudo para uma **árvore fixa de organização em `D:\`**. Ao final, remove automaticamente as pastas que ficaram vazias na origem.
+ 
+ Quatro modos de operação:
+ 
+@@ -43,6 +43,27 @@
+ | **Raiz gerenciada** | Sempre `D:\` — todos os destinos são resolvidos contra ela |
+ 
+ A pasta de origem define **de onde** a ferramenta lê. `D:\` define **para onde** ela organiza.
++
++---
++
++
++## 2.1. Detecção automática de pastas
++
++Antes de classificar arquivos soltos, o engine tenta reconhecer pastas inteiras que devem ser movidas como unidade:
++
++- **Projeto** → quando a raiz da pasta contém ao menos um dos marcadores `README.md`, `tsconfig.json` ou `index.html`.
++- **Captura web** → quando a pasta segue o padrão `*_files` ou contém a estrutura típica de páginas salvas (`saved_resource*.html`, HTML + múltiplos assets web).
++- **Exportação textual** → quando a pasta começa com `_TXT_EXPORT__`.
++- **Ferramenta portátil** → quando a raiz concentra binários e arquivos de suporte típicos de pacote portátil.
++
++A precedência operacional é:
++
++1. mover pastas detectadas automaticamente;
++2. organizar arquivos soltos remanescentes;
++3. remover pastas vazias da origem.
++
++Quando já existir arquivo ou pasta com o mesmo nome no destino, o engine preserva o item existente e renomeia o item novo com o padrão `Nome (1)`, `Nome (2)` e assim por diante.
++
+ 
+ ---
+ 

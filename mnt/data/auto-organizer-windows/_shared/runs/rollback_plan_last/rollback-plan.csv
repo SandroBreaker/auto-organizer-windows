@@ -1,0 +1,4 @@
+﻿"RollbackRunId","ItemType","Action","Status","SourcePath","RollbackTargetPath","FileName","Extension","RuleName","OriginalExecuteRunId","Note"
+"20260331_043901_731","FOLDER","MOVE_BACK","PLANNED","D:\02_Trabalho_e_Documentos\TXT_MD_SRT_RTF\_TXT_EXPORT__raiz","D:\Downloads\raiz\_TXT_EXPORT__raiz","_TXT_EXPORT__raiz","","TextExportFolderDetection","20260331_043813_606","Rollback planejado a partir do último journal."
+"20260331_043901_731","FOLDER","MOVE_BACK","PLANNED","D:\06_Web_Capturas\Assets\Análise de Projeto React_files","D:\Downloads\raiz\Análise de Projeto React_files","Análise de Projeto React_files","","WebCaptureFolderDetection","20260331_043813_606","Rollback planejado a partir do último journal."
+"20260331_043901_731","FOLDER","MOVE_BACK","PLANNED","D:\04_Projetos_e_Codigo\Pastas_Projeto\monitor","D:\Downloads\raiz\UIUX_Ajustado_WinForms\monitor","monitor","","ProjectFolderDetection","20260331_043813_606","Rollback planejado a partir do último journal."

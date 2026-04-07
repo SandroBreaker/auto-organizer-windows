@@ -1,0 +1,92 @@
+[00:26:11] [WARN] TargetRoot em disco do sistema: 'C:\Users\alede\Downloads' (pasta de usuario 'Downloads' em C:\Users\alede (disco do sistema)). Prosseguindo — destinos permanecem em D:\
+[00:26:11] [INFO] Motor iniciado em modo: Execute
+[00:26:11] [INFO] RulesPath: C:\dev\auto-organizer-windows\mnt\data\auto-organizer-windows\rules.json
+[00:26:11] [INFO] SourceScopeRoot: C:\Users\alede\Downloads
+[00:26:11] [INFO] ManagedRoot: D:\
+[00:26:11] [INFO] RunDir: C:\dev\auto-organizer-windows\mnt\data\auto-organizer-windows\_shared\runs\execute_last
+[00:26:11] [INFO] Abrindo dashboard de confirmação para o preview: C:\dev\auto-organizer-windows\mnt\data\auto-organizer-windows\_shared\runs\preview\preview.csv
+[00:33:29] [WARN] Colisão detectada. Novo destino calculado: D:\05_Compactados\ZIP_RAR_7Z\files (3).zip
+[00:33:29] [WARN] Colisão detectada. Novo destino calculado: D:\99_Revisar_Manual\Arquivos\install-vibe-menu (1) (1).reg
+[00:33:30] [WARN] Colisão detectada. Novo destino calculado: D:\99_Revisar_Manual\Arquivos\install-vibe-menu (2).reg
+[00:33:31] [WARN] Colisão detectada. Novo destino calculado: D:\03_Midia_e_Design\Imagens\NotebookLM Mind Map (1).png
+[00:33:31] [WARN] Colisão detectada. Novo destino calculado: D:\04_Projetos_e_Codigo\Scripts\project-bundler (1).ps1
+[00:33:38] [WARN] Colisão detectada. Novo destino calculado: D:\02_Trabalho_e_Documentos\TXT_MD_SRT_RTF\README_IMPORTACAO (1).md
+[00:33:40] [WARN] Colisão detectada. Novo destino calculado: D:\99_Revisar_Manual\Arquivos\Actors (1).json
+[00:33:40] [WARN] Colisão detectada. Novo destino calculado: D:\99_Revisar_Manual\Arquivos\Animations (1).json
+[00:33:40] [WARN] Colisão detectada. Novo destino calculado: D:\99_Revisar_Manual\Arquivos\Armors (1).json
+[00:33:40] [WARN] Colisão detectada. Novo destino calculado: D:\99_Revisar_Manual\Arquivos\Classes (1).json
+[00:33:40] [WARN] Colisão detectada. Novo destino calculado: D:\99_Revisar_Manual\Arquivos\CommonEvents (1).json
+[00:33:40] [WARN] Colisão detectada. Novo destino calculado: D:\99_Revisar_Manual\Arquivos\Enemies (1).json
+[00:33:40] [WARN] Colisão detectada. Novo destino calculado: D:\99_Revisar_Manual\Arquivos\Items (1).json
+[00:33:40] [WARN] Colisão detectada. Novo destino calculado: D:\99_Revisar_Manual\Arquivos\Map001 (1).json
+[00:33:40] [WARN] Colisão detectada. Novo destino calculado: D:\99_Revisar_Manual\Arquivos\Map002 (1).json
+[00:33:40] [WARN] Colisão detectada. Novo destino calculado: D:\99_Revisar_Manual\Arquivos\Map003 (1).json
+[00:33:40] [WARN] Colisão detectada. Novo destino calculado: D:\99_Revisar_Manual\Arquivos\MapInfos (1).json
+[00:33:40] [WARN] Colisão detectada. Novo destino calculado: D:\99_Revisar_Manual\Arquivos\Skills (1).json
+[00:33:40] [WARN] Colisão detectada. Novo destino calculado: D:\99_Revisar_Manual\Arquivos\States (1).json
+[00:33:40] [WARN] Colisão detectada. Novo destino calculado: D:\99_Revisar_Manual\Arquivos\System (1).json
+[00:33:40] [WARN] Colisão detectada. Novo destino calculado: D:\99_Revisar_Manual\Arquivos\Tilesets (1).json
+[00:33:40] [WARN] Colisão detectada. Novo destino calculado: D:\99_Revisar_Manual\Arquivos\Troops (1).json
+[00:33:40] [WARN] Colisão detectada. Novo destino calculado: D:\99_Revisar_Manual\Arquivos\Weapons (1).json
+[00:33:40] [WARN] Colisão detectada. Novo destino calculado: D:\04_Projetos_e_Codigo\Scripts\project-bundler-headless (1).ps1
+[00:33:40] [WARN] Colisão detectada. Novo destino calculado: D:\04_Projetos_e_Codigo\Scripts\project-bundler-headless (2).ps1
+[00:33:40] [WARN] Colisão detectada. Novo destino calculado: D:\04_Projetos_e_Codigo\Scripts\project-bundler-hud (1).ps1
+[00:33:40] [WARN] Colisão detectada. Novo destino calculado: D:\04_Projetos_e_Codigo\Scripts\SentinelHud (1).ps1
+[00:33:40] [WARN] Colisão detectada. Novo destino calculado: D:\04_Projetos_e_Codigo\Arquivos_Soltos\SentinelHud (1).xaml
+[00:33:40] [WARN] Colisão detectada. Novo destino calculado: D:\04_Projetos_e_Codigo\Scripts\project-bundler-headless (3).ps1
+[00:33:40] [WARN] Colisão detectada. Novo destino calculado: D:\04_Projetos_e_Codigo\Scripts\project-bundler-hud (2).ps1
+[00:33:40] [WARN] Colisão detectada. Novo destino calculado: D:\04_Projetos_e_Codigo\Scripts\SentinelHud (2).ps1
+[00:33:40] [WARN] Colisão detectada. Novo destino calculado: D:\04_Projetos_e_Codigo\Arquivos_Soltos\SentinelHud (2).xaml
+[00:33:40] [WARN] Colisão detectada. Novo destino calculado: D:\04_Projetos_e_Codigo\Scripts\project-bundler-headless (4).ps1
+[00:33:40] [WARN] Colisão detectada. Novo destino calculado: D:\04_Projetos_e_Codigo\Scripts\project-bundler-hud (3).ps1
+[00:33:40] [WARN] Colisão detectada. Novo destino calculado: D:\04_Projetos_e_Codigo\Scripts\SentinelHud (3).ps1
+[00:33:41] [WARN] Colisão detectada. Novo destino calculado: D:\04_Projetos_e_Codigo\Arquivos_Soltos\SentinelHud (3).xaml
+[00:33:41] [WARN] Colisão detectada. Novo destino calculado: D:\04_Projetos_e_Codigo\Scripts\project-bundler-headless (5).ps1
+[00:33:41] [WARN] Colisão detectada. Novo destino calculado: D:\04_Projetos_e_Codigo\Scripts\project-bundler-hud (4).ps1
+[00:33:41] [WARN] Colisão detectada. Novo destino calculado: D:\04_Projetos_e_Codigo\Scripts\SentinelHud (4).ps1
+[00:33:41] [WARN] Colisão detectada. Novo destino calculado: D:\04_Projetos_e_Codigo\Arquivos_Soltos\SentinelHud (4).xaml
+[00:33:41] [WARN] Colisão detectada. Novo destino calculado: D:\04_Projetos_e_Codigo\Scripts\project-bundler-headless (6).ps1
+[00:33:41] [WARN] Colisão detectada. Novo destino calculado: D:\04_Projetos_e_Codigo\Scripts\project-bundler-hud (5).ps1
+[00:33:41] [WARN] Colisão detectada. Novo destino calculado: D:\04_Projetos_e_Codigo\Scripts\SentinelHud (5).ps1
+[00:33:41] [WARN] Colisão detectada. Novo destino calculado: D:\04_Projetos_e_Codigo\Arquivos_Soltos\SentinelHud (5).xaml
+[00:33:41] [SUCCESS] Execução concluída. Journal salvo em: C:\dev\auto-organizer-windows\mnt\data\auto-organizer-windows\_shared\runs\execute_last\journal.csv
+[00:33:41] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\auto-organizer-windows_container_fix_v2\auto-organizer-windows_container_fix_v2
+[00:33:41] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\VibeToolkit-WPF-HUD-fix-selecteditems-binding\mnt\data\VibeToolkit-WPF-HUD\lib
+[00:33:41] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\VibeToolkit-WPF-HUD-fix-selecteditems-bootstrap-final\VibeToolkit-WPF-HUD\lib
+[00:33:41] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\VibeToolkit-WPF-HUD-fix-bootstrap-binding-and-action\VibeToolkit-WPF-HUD\lib
+[00:33:41] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\VibeToolkit-WPF-HUD-fix-selecteditems-binding\mnt\data\VibeToolkit-WPF-HUD
+[00:33:41] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\VibeToolkit-WPF-HUD-fix-selecteditems-bootstrap-final\VibeToolkit-WPF-HUD
+[00:33:41] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\VibeToolkit-WPF-HUD-fix-bootstrap-binding-and-action\VibeToolkit-WPF-HUD
+[00:33:41] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\Cinzas_do_Eter_data_phase2_visual\cinzas_do_eter_data_phase2\data
+[00:33:41] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\VibeToolkit-WPF-HUD-fixed-selecteditems\VibeToolkit-WPF-HUD\lib
+[00:33:41] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\VibeToolkit-WPF-HUD-fix-binding-final\VibeToolkit-WPF-HUD\lib
+[00:33:41] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\Cinzas_do_Eter_data_phase2_visual\cinzas_do_eter_data_phase2
+[00:33:41] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\VibeToolkit-WPF-HUD-fixed-selecteditems\VibeToolkit-WPF-HUD
+[00:33:41] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\VibeToolkit-WPF-HUD-fix-binding-final\VibeToolkit-WPF-HUD
+[00:33:41] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\VibeToolkit-WPF-HUD-fix-selecteditems-binding\mnt\data
+[00:33:41] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\VibeToolkit-WPF-HUD-fix-selecteditems-bootstrap-final
+[00:33:41] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\VibeToolkit-WPF-HUD-fix-count\VibeToolkit-WPF-HUD\lib
+[00:33:41] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\VibeToolkit-WPF-HUD-fix-bootstrap-binding-and-action
+[00:33:41] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\VibeToolkit-WPF-HUD-fix-count\VibeToolkit-WPF-HUD
+[00:33:41] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\VibeToolkit-WPF-HUD-fix-selecteditems-binding\mnt
+[00:33:41] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\VibeToolkit-WPF-HUD-fix-selecteditems-binding
+[00:33:41] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\lava_fase4_ux_fluxo_critico_alterados\app\src
+[00:33:41] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\kimi_fase3_persistencia_hidratacao_projeto
+[00:33:41] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\lava_fase4_ux_fluxo_critico_alterados\app
+[00:33:41] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\auto-organizer-windows_container_fix_v2
+[00:33:41] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\VibeToolkit-WPF-HUD-fixed-selecteditems
+[00:33:41] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\auto-organizer-windows_loose_files_fix
+[00:33:41] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\lava_fase4_ux_fluxo_critico_alterados
+[00:33:41] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\VibeToolkit-WPF-HUD-fix-binding-final
+[00:33:41] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\auto-organizer-windows_container_fix
+[00:33:41] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\VibeToolkit-local-governance-unified
+[00:33:41] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\lava_v1_polimento_visual_alterados
+[00:33:41] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\Cinzas_do_Eter_data_phase2_visual
+[00:33:41] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\Cinzas_do_Eter_data_phase1\data
+[00:33:41] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\auto-organizer-windows_patched
+[00:33:41] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\VibeToolkit-WPF-HUD-fix-count
+[00:33:41] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\Cinzas_do_Eter_data_phase1
+[00:33:41] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\VibeToolkit-WPF-HUD
+[00:33:42] [INFO] Pasta vazia removida: C:\Users\alede\Downloads\files
+[00:33:42] [SUCCESS] Limpeza: 38 pasta(s) vazia(s) removida(s) de 'C:\Users\alede\Downloads'.
+[00:33:42] [SUCCESS] Processo finalizado.

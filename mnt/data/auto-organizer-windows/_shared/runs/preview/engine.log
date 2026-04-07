@@ -1,0 +1,11 @@
+[00:24:33] [WARN] TargetRoot em disco do sistema: 'C:\Users\alede\Downloads' (pasta de usuario 'Downloads' em C:\Users\alede (disco do sistema)). Prosseguindo — destinos permanecem em D:\
+[00:24:33] [INFO] Motor iniciado em modo: Preview
+[00:24:33] [INFO] RulesPath: C:\dev\auto-organizer-windows\mnt\data\auto-organizer-windows\rules.json
+[00:24:33] [INFO] SourceScopeRoot: C:\Users\alede\Downloads
+[00:24:33] [INFO] ManagedRoot: D:\
+[00:24:33] [INFO] RunDir: C:\dev\auto-organizer-windows\mnt\data\auto-organizer-windows\_shared\runs\preview
+[00:24:35] [INFO] Source scope selecionado: C:\Users\alede\Downloads
+[00:24:35] [INFO] SourcePaths ativos: C:\Users\alede\Downloads
+[00:24:35] [WARN] SourcePath em disco do sistema: 'C:\Users\alede\Downloads' (pasta de usuario 'Downloads' em C:\Users\alede (disco do sistema)). Prosseguindo — destinos permanecem em D:\
+[00:26:09] [SUCCESS] Preview gerado: C:\dev\auto-organizer-windows\mnt\data\auto-organizer-windows\_shared\runs\preview\preview.csv
+[00:26:09] [SUCCESS] Processo finalizado.

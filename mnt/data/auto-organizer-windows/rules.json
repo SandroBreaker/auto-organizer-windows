@@ -1,0 +1,594 @@
+﻿{
+  "SourcePaths": [
+    ".\\Downloads"
+  ],
+  "Recursive": true,
+  "StructurePaths": [
+    ".\\01_Software_e_Instaladores",
+    ".\\01_Software_e_Instaladores\\Apps",
+    ".\\01_Software_e_Instaladores\\Browsers",
+    ".\\01_Software_e_Instaladores\\DevTools",
+    ".\\01_Software_e_Instaladores\\Drivers",
+    ".\\01_Software_e_Instaladores\\Emuladores",
+    ".\\01_Software_e_Instaladores\\Ferramentas_Portateis",
+    ".\\01_Software_e_Instaladores\\Jogos",
+    ".\\02_Trabalho_e_Documentos",
+    ".\\02_Trabalho_e_Documentos\\Dados",
+    ".\\02_Trabalho_e_Documentos\\Documentos",
+    ".\\02_Trabalho_e_Documentos\\PDF",
+    ".\\02_Trabalho_e_Documentos\\Planilhas",
+    ".\\02_Trabalho_e_Documentos\\TXT_MD_SRT_RTF",
+    ".\\03_Midia_e_Design",
+    ".\\03_Midia_e_Design\\Audio",
+    ".\\03_Midia_e_Design\\Design",
+    ".\\03_Midia_e_Design\\Imagens",
+    ".\\03_Midia_e_Design\\Video",
+    ".\\04_Projetos_e_Codigo",
+    ".\\04_Projetos_e_Codigo\\Arquivos_Soltos",
+    ".\\04_Projetos_e_Codigo\\Banco_de_Dados",
+    ".\\04_Projetos_e_Codigo\\Pastas_Projeto",
+    ".\\04_Projetos_e_Codigo\\Scripts",
+    ".\\05_Compactados",
+    ".\\05_Compactados\\Torrents",
+    ".\\05_Compactados\\ZIP_RAR_7Z",
+    ".\\06_Web_Capturas",
+    ".\\06_Web_Capturas\\Assets",
+    ".\\06_Web_Capturas\\HAR",
+    ".\\06_Web_Capturas\\Paginas",
+    ".\\07_Games_e_Emulacao",
+    ".\\07_Games_e_Emulacao\\Inputs",
+    ".\\07_Games_e_Emulacao\\Pastas",
+    ".\\07_Games_e_Emulacao\\ROMs",
+    ".\\07_Games_e_Emulacao\\Saves",
+    ".\\08_Temporario",
+    ".\\08_Temporario\\Downloads_Parciais",
+    ".\\99_Revisar_Manual",
+    ".\\99_Revisar_Manual\\Arquivos",
+    ".\\99_Revisar_Manual\\Pastas",
+    ".\\Downloads",
+    ".\\Downloads\\01_Instaladores",
+    ".\\Downloads\\01_Instaladores\\Apps",
+    ".\\Downloads\\01_Instaladores\\Browsers",
+    ".\\Downloads\\01_Instaladores\\DevTools",
+    ".\\Downloads\\01_Instaladores\\Drivers",
+    ".\\Downloads\\01_Instaladores\\Emuladores",
+    ".\\Downloads\\01_Instaladores\\Ferramentas_Portateis",
+    ".\\Downloads\\01_Instaladores\\Jogos",
+    ".\\Downloads\\01_Software_e_Instaladores",
+    ".\\Downloads\\01_Software_e_Instaladores\\Apps",
+    ".\\Downloads\\01_Software_e_Instaladores\\Browsers",
+    ".\\Downloads\\01_Software_e_Instaladores\\DevTools",
+    ".\\Downloads\\01_Software_e_Instaladores\\Drivers",
+    ".\\Downloads\\01_Software_e_Instaladores\\Emuladores",
+    ".\\Downloads\\01_Software_e_Instaladores\\Ferramentas_Portateis",
+    ".\\Downloads\\01_Software_e_Instaladores\\Jogos",
+    ".\\Downloads\\02_Projetos",
+    ".\\Downloads\\02_Projetos\\Arquivos_Soltos",
+    ".\\Downloads\\02_Projetos\\Banco_de_Dados",
+    ".\\Downloads\\02_Projetos\\Pastas_Projeto",
+    ".\\Downloads\\02_Projetos\\Scripts"
+  ],
+  "FolderRules": [
+    {
+      "Name": "AppsFolders",
+      "SourceRelativeParents": [
+        "01_Instaladores\\Apps",
+        "01_Software_e_Instaladores\\Apps"
+      ],
+      "Destination": ".\\01_Software_e_Instaladores\\Apps"
+    },
+    {
+      "Name": "BrowsersFolders",
+      "SourceRelativeParents": [
+        "01_Instaladores\\Browsers",
+        "01_Software_e_Instaladores\\Browsers"
+      ],
+      "Destination": ".\\01_Software_e_Instaladores\\Browsers"
+    },
+    {
+      "Name": "DevToolsFolders",
+      "SourceRelativeParents": [
+        "01_Instaladores\\DevTools",
+        "01_Software_e_Instaladores\\DevTools"
+      ],
+      "Destination": ".\\01_Software_e_Instaladores\\DevTools"
+    },
+    {
+      "Name": "DriversFolders",
+      "SourceRelativeParents": [
+        "01_Instaladores\\Drivers",
+        "01_Software_e_Instaladores\\Drivers"
+      ],
+      "Destination": ".\\01_Software_e_Instaladores\\Drivers"
+    },
+    {
+      "Name": "EmuladoresFolders",
+      "SourceRelativeParents": [
+        "01_Instaladores\\Emuladores",
+        "01_Software_e_Instaladores\\Emuladores"
+      ],
+      "Destination": ".\\01_Software_e_Instaladores\\Emuladores"
+    },
+    {
+      "Name": "FerramentasPortateisFolders",
+      "SourceRelativeParents": [
+        "01_Instaladores\\Ferramentas_Portateis",
+        "01_Software_e_Instaladores\\Ferramentas_Portateis"
+      ],
+      "Destination": ".\\01_Software_e_Instaladores\\Ferramentas_Portateis"
+    },
+    {
+      "Name": "JogosFolders",
+      "SourceRelativeParents": [
+        "01_Instaladores\\Jogos",
+        "01_Software_e_Instaladores\\Jogos"
+      ],
+      "Destination": ".\\01_Software_e_Instaladores\\Jogos"
+    },
+    {
+      "Name": "ProjectFolders",
+      "SourceRelativeParents": [
+        "02_Projetos\\Pastas_Projeto"
+      ],
+      "Destination": ".\\04_Projetos_e_Codigo\\Pastas_Projeto"
+    },
+    {
+      "Name": "GameFolders",
+      "SourceRelativeParents": [
+        "07_Games_e_Emulacao\\Pastas",
+        "07_Games_e_Emulacao\\ROMs",
+        "07_Games_e_Emulacao\\Saves",
+        "07_Games_e_Emulacao\\Inputs"
+      ],
+      "Destination": ".\\07_Games_e_Emulacao\\Pastas"
+    }
+  ],
+  "Rules": [
+    {
+      "Name": "AppsInstallers",
+      "SourceRelativeParents": [
+        "01_Instaladores\\Apps",
+        "01_Software_e_Instaladores\\Apps"
+      ],
+      "Extensions": [
+        ".exe",
+        ".msi",
+        ".msix",
+        ".appx",
+        ".appxbundle"
+      ],
+      "Destination": ".\\01_Software_e_Instaladores\\Apps"
+    },
+    {
+      "Name": "BrowsersInstallers",
+      "SourceRelativeParents": [
+        "01_Instaladores\\Browsers",
+        "01_Software_e_Instaladores\\Browsers"
+      ],
+      "Extensions": [
+        ".exe",
+        ".msi",
+        ".msix",
+        ".appx",
+        ".appxbundle"
+      ],
+      "Destination": ".\\01_Software_e_Instaladores\\Browsers"
+    },
+    {
+      "Name": "DevToolsInstallers",
+      "SourceRelativeParents": [
+        "01_Instaladores\\DevTools",
+        "01_Software_e_Instaladores\\DevTools"
+      ],
+      "Extensions": [
+        ".exe",
+        ".msi",
+        ".msix",
+        ".appx",
+        ".appxbundle",
+        ".zip",
+        ".rar",
+        ".7z"
+      ],
+      "Destination": ".\\01_Software_e_Instaladores\\DevTools"
+    },
+    {
+      "Name": "DriversInstallers",
+      "SourceRelativeParents": [
+        "01_Instaladores\\Drivers",
+        "01_Software_e_Instaladores\\Drivers"
+      ],
+      "Extensions": [
+        ".exe",
+        ".msi",
+        ".msix",
+        ".inf",
+        ".cab",
+        ".zip"
+      ],
+      "Destination": ".\\01_Software_e_Instaladores\\Drivers"
+    },
+    {
+      "Name": "EmuladoresInstallers",
+      "SourceRelativeParents": [
+        "01_Instaladores\\Emuladores",
+        "01_Software_e_Instaladores\\Emuladores"
+      ],
+      "Extensions": [
+        ".exe",
+        ".msi",
+        ".msix",
+        ".zip",
+        ".7z",
+        ".rar"
+      ],
+      "Destination": ".\\01_Software_e_Instaladores\\Emuladores"
+    },
+    {
+      "Name": "JogosInstallers",
+      "SourceRelativeParents": [
+        "01_Instaladores\\Jogos",
+        "01_Software_e_Instaladores\\Jogos"
+      ],
+      "Extensions": [
+        ".exe",
+        ".msi",
+        ".msix",
+        ".zip",
+        ".7z",
+        ".rar",
+        ".iso"
+      ],
+      "Destination": ".\\01_Software_e_Instaladores\\Jogos"
+    },
+    {
+      "Name": "PortableFiles",
+      "SourceRelativeParents": [
+        "01_Instaladores\\Ferramentas_Portateis",
+        "01_Software_e_Instaladores\\Ferramentas_Portateis"
+      ],
+      "Extensions": [
+        ".exe",
+        ".bat",
+        ".cmd",
+        ".ps1",
+        ".zip",
+        ".7z",
+        ".rar",
+        ".dll",
+        ".ini",
+        ".json",
+        ".config",
+        ".yaml",
+        ".yml"
+      ],
+      "Destination": ".\\01_Software_e_Instaladores\\Ferramentas_Portateis"
+    },
+    {
+      "Name": "ProjectScripts",
+      "SourceRelativeParents": [
+        "02_Projetos\\Scripts"
+      ],
+      "Extensions": [
+        ".ps1",
+        ".bat",
+        ".cmd",
+        ".sh",
+        ".py",
+        ".js",
+        ".ts",
+        ".tsx"
+      ],
+      "Destination": ".\\04_Projetos_e_Codigo\\Scripts"
+    },
+    {
+      "Name": "ProjectDatabases",
+      "SourceRelativeParents": [
+        "02_Projetos\\Banco_de_Dados"
+      ],
+      "Extensions": [
+        ".sql",
+        ".db",
+        ".sqlite",
+        ".sqlite3",
+        ".mdb",
+        ".accdb",
+        ".bak"
+      ],
+      "Destination": ".\\04_Projetos_e_Codigo\\Banco_de_Dados"
+    },
+    {
+      "Name": "ProjectLooseFiles",
+      "SourceRelativeParents": [
+        "02_Projetos\\Arquivos_Soltos"
+      ],
+      "Extensions": [
+        ".env",
+        ".js",
+        ".jsx",
+        ".ts",
+        ".tsx",
+        ".json",
+        ".css",
+        ".scss",
+        ".sass",
+        ".less",
+        ".html",
+        ".htm",
+        ".xml",
+        ".md",
+        ".txt",
+        ".yaml",
+        ".yml",
+        ".toml",
+        ".ini",
+        ".conf",
+        ".lock",
+        ".log",
+        ".ps1",
+        ".bat",
+        ".cmd",
+        ".py",
+        ".java",
+        ".kt",
+        ".cs",
+        ".cpp",
+        ".c",
+        ".h",
+        ".hpp",
+        ".sql"
+      ],
+      "Destination": ".\\04_Projetos_e_Codigo\\Arquivos_Soltos"
+    },
+    {
+      "Name": "GlobalPowerShellScripts",
+      "Extensions": [
+        ".ps1",
+        ".psm1",
+        ".psd1"
+      ],
+      "Destination": ".\\04_Projetos_e_Codigo\\Scripts"
+    },
+    {
+      "Name": "GlobalScriptFiles",
+      "Extensions": [
+        ".bat",
+        ".cmd",
+        ".sh",
+        ".py"
+      ],
+      "Destination": ".\\04_Projetos_e_Codigo\\Scripts"
+    },
+    {
+      "Name": "GlobalXamlProjectFiles",
+      "Extensions": [
+        ".xaml"
+      ],
+      "Destination": ".\\04_Projetos_e_Codigo\\Arquivos_Soltos"
+    },
+    {
+      "Name": "GlobalCodeProjectFiles",
+      "Extensions": [
+        ".cs",
+        ".csproj",
+        ".sln",
+        ".vb",
+        ".fsproj",
+        ".props",
+        ".targets"
+      ],
+      "Destination": ".\\04_Projetos_e_Codigo\\Arquivos_Soltos"
+    },
+    {
+      "Name": "PDF",
+      "Extensions": [
+        ".pdf"
+      ],
+      "Destination": ".\\02_Trabalho_e_Documentos\\PDF"
+    },
+    {
+      "Name": "Planilhas",
+      "Extensions": [
+        ".xlsx",
+        ".xls",
+        ".xlsm",
+        ".ods",
+        ".csv"
+      ],
+      "Destination": ".\\02_Trabalho_e_Documentos\\Planilhas"
+    },
+    {
+      "Name": "Dados",
+      "Extensions": [
+        ".parquet",
+        ".feather",
+        ".jsonl",
+        ".ndjson",
+        ".tsv"
+      ],
+      "Destination": ".\\02_Trabalho_e_Documentos\\Dados"
+    },
+    {
+      "Name": "Textos",
+      "Extensions": [
+        ".txt",
+        ".md",
+        ".rtf",
+        ".srt"
+      ],
+      "Destination": ".\\02_Trabalho_e_Documentos\\TXT_MD_SRT_RTF"
+    },
+    {
+      "Name": "Documentos",
+      "Extensions": [
+        ".doc",
+        ".docx",
+        ".ppt",
+        ".pptx",
+        ".odt"
+      ],
+      "Destination": ".\\02_Trabalho_e_Documentos\\Documentos"
+    },
+    {
+      "Name": "Imagens",
+      "Extensions": [
+        ".jpg",
+        ".jpeg",
+        ".png",
+        ".gif",
+        ".webp",
+        ".bmp",
+        ".svg",
+        ".ico",
+        ".tif",
+        ".tiff",
+        ".avif"
+      ],
+      "Destination": ".\\03_Midia_e_Design\\Imagens"
+    },
+    {
+      "Name": "Design",
+      "Extensions": [
+        ".psd",
+        ".ai",
+        ".fig",
+        ".xd",
+        ".cdr",
+        ".indd"
+      ],
+      "Destination": ".\\03_Midia_e_Design\\Design"
+    },
+    {
+      "Name": "Audio",
+      "Extensions": [
+        ".mp3",
+        ".wav",
+        ".flac",
+        ".aac",
+        ".ogg",
+        ".m4a"
+      ],
+      "Destination": ".\\03_Midia_e_Design\\Audio"
+    },
+    {
+      "Name": "Video",
+      "Extensions": [
+        ".mp4",
+        ".mkv",
+        ".avi",
+        ".mov",
+        ".wmv",
+        ".webm",
+        ".m4v"
+      ],
+      "Destination": ".\\03_Midia_e_Design\\Video"
+    },
+    {
+      "Name": "WebHAR",
+      "Extensions": [
+        ".har"
+      ],
+      "Destination": ".\\06_Web_Capturas\\HAR"
+    },
+    {
+      "Name": "WebPages",
+      "Extensions": [
+        ".html",
+        ".htm",
+        ".mhtml"
+      ],
+      "Destination": ".\\06_Web_Capturas\\Paginas"
+    },
+    {
+      "Name": "WebAssets",
+      "Extensions": [
+        ".css",
+        ".js",
+        ".map",
+        ".baixados",
+        ".woff",
+        ".woff2",
+        ".ttf",
+        ".eot"
+      ],
+      "Destination": ".\\06_Web_Capturas\\Assets"
+    },
+    {
+      "Name": "Torrents",
+      "Extensions": [
+        ".torrent"
+      ],
+      "Destination": ".\\05_Compactados\\Torrents"
+    },
+    {
+      "Name": "Compactados",
+      "Extensions": [
+        ".zip",
+        ".rar",
+        ".7z",
+        ".tar",
+        ".gz",
+        ".bz2",
+        ".xz",
+        ".iso"
+      ],
+      "Destination": ".\\05_Compactados\\ZIP_RAR_7Z"
+    },
+    {
+      "Name": "RomFiles",
+      "Extensions": [
+        ".nes",
+        ".sfc",
+        ".smc",
+        ".gba",
+        ".gb",
+        ".gbc",
+        ".nds",
+        ".3ds",
+        ".n64",
+        ".z64",
+        ".v64",
+        ".iso",
+        ".cue",
+        ".bin",
+        ".chd"
+      ],
+      "Destination": ".\\07_Games_e_Emulacao\\ROMs"
+    },
+    {
+      "Name": "SaveFiles",
+      "Extensions": [
+        ".sav",
+        ".state",
+        ".srm",
+        ".dsv",
+        ".gci",
+        ".vmu"
+      ],
+      "Destination": ".\\07_Games_e_Emulacao\\Saves"
+    },
+    {
+      "Name": "InputProfiles",
+      "Extensions": [
+        ".cfg",
+        ".input",
+        ".profile"
+      ],
+      "Destination": ".\\07_Games_e_Emulacao\\Inputs"
+    },
+    {
+      "Name": "PartialDownloads",
+      "Extensions": [
+        ".crdownload",
+        ".download",
+        ".part",
+        ".partial",
+        ".tmp",
+        ".temp"
+      ],
+      "Destination": ".\\08_Temporario\\Downloads_Parciais"
+    }
+  ],
+  "FallbackFilesDestination": ".\\99_Revisar_Manual\\Arquivos",
+  "FallbackFoldersDestination": ".\\99_Revisar_Manual\\Pastas"
+}
